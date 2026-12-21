@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation · Research Forge — Aerospace</title>
+  <meta name="description" content="SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation — While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution.…">
+  <link rel="canonical" href="/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="Site index for AI (llms.txt)">
+  <link rel="alternate" type="application/rss+xml" title="Weekly Letter (RSS)" href="/feed.xml">
+  <link rel="alternate" type="text/markdown" href="/papers/2612-29342/index.md" title="This page as Markdown">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="w barin">
+    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Aerospace</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
+      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="mast w tight">
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/papers/">Papers</a> / arxiv:2612.29342</nav>
+  <div class="kicker"><a href="/topics/orbital-mechanics/">Orbital Mechanics</a> · Rank #6</div>
+  <h1>SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation</h1>
+  <p class="authors">Hao Chen, Guodong Lv, Kewei Zhang, Wenbo Huang, Yintianrun Zhang, Daquan Zhou</p>
+  <div class="mast-meta">
+    <span>Released <b>2026-12-17</b></span>
+    <span>Citations <b>0</b></span>
+    <span>Influential <b>0</b></span>
+    <span>Score <b>0.3635</b></span>
+  </div>
+  <div class="actions">
+    <a class="btn pri" href="https://arxiv.org/abs/2612.29342v1" rel="noopener">Read the paper ↗</a>
+    <a class="btn" href="https://arxiv.org/pdf/2612.29342v1" rel="noopener">PDF ↗</a>
+    <a class="btn" href="/papers/2612-29342/index.md">View as Markdown</a>
+    <a class="btn" href="/llms.txt">Site index for AI</a>
+  </div>
+</section>
+<section class="w grid2">
+  <div>
+    <article class="prose">
+      <h2>Abstract</h2>
+      <p>While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, incurring heavy inference latency that hinders high-frequency closed-loop control on consumer GPUs. To find the most efficient form of a WAM, we present SwiftWAM (and its low-latency asynchronous variant SwiftWAM-Async), a minimal latent flow-matching WAM trained from scratch on frozen compact visual features. At each step, SwiftWAM advances dense near-term and sparse far-horizon slots with a single rolling denoising step and passes only the near-term plan to a language-blind inverse dynamics model (IDM), while natively supporting feature canonicalization and full-episode memory. On RoboTwin 2.0 C2R, SwiftWAM outperforms matched from-scratch baselines across clean, 2D-augmented, and same-trajectory 3D re-rendered protocols, reaching 78.7% average and surpassing several multi-billion pretrained models (including $π_{0.5}$ fine-tuned on the same 3D re-rendered data). Across the LIBERO family, a 0.85B SwiftWAM outperforms all standard-trained pretrained models on natural-language paraphrasing without paraphrase augmentation (80.7%), matches or surpasses the 12.4B Fast-WAM across visual perturbation, relayout, and paraphrase suites, and reaches 97.1% on LIBERO-Para with SwiftWAM-Async. With full-episode history, a 55M-WM SwiftWAM reaches 66.4% on MIKASA-Robo-VLA hidden-cue tasks, outperforming the memory-augmented MME-VLA baseline (21.0%). Deployed on a single RTX 4090, a 0.63B SwiftWAM-Async runs closed-loop at 15-30 Hz, smoothly completing long-horizon manipulation tasks.</p>
+      
+
+      
+      
+      <h2>Structured summary</h2>
+      <div class="warnbox">Generated by the pipeline from the abstract with model <code>mock-summarizer-v1</code> (confidence 0.908). Original wording; every key number links to its source. <strong>1 claim(s) flagged for weak support.</strong></div>
+      <dl class="kv">
+        <dt>Problem</dt><dd>While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution.</dd>
+        <dt>Method</dt><dd>To find the most efficient form of a WAM, we present SwiftWAM (and its low-latency asynchronous variant SwiftWAM-Async), a minimal latent flow-matching WAM trained from scratch on frozen compact visual features.</dd>
+        <dt>Key result</dt><dd>On RoboTwin 2.0 C2R, SwiftWAM outperforms matched from-scratch baselines across clean, 2D-augmented, and same-trajectory 3D re-rendered protocols, reaching 78.7% average and surpassing several multi-billion pretrained models (including $π_{0.5}$ fine-tuned on the same 3D re-rendered data).</dd>
+        <dt>Claimed novelty</dt><dd>Novelty is not explicitly claimed in the abstract.</dd>
+        <dt>Assumptions</dt><dd><ul><li>Not explicitly stated in the abstract.</li></ul></dd>
+        <dt>Limitations</dt><dd><ul><li>Not explicitly stated in the abstract.</li></ul></dd>
+        <dt>Datasets</dt><dd>—</dd>
+        <dt>Equations (LaTeX)</dt><dd><ul class="eqs"><li><code>π_{0.5}</code></li></ul></dd>
+      </dl>
+      
+      <h3>Key numbers</h3>
+      <div class="tablewrap"><table class="tbl">
+        <thead><tr><th>Value</th><th>Metric</th><th>Context</th><th>Source</th></tr></thead>
+        <tbody><tr><td><b>2</b></td><td>reported value</td><td>On RoboTwin 2.0 C2R, SwiftWAM outperforms matched from-scratch baselines across clean, 2D-augmented, and same-trajectory 3D re-rendered pro…</td><td><a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></td></tr><tr><td><b>78.7</b></td><td>reported value (%)</td><td>On RoboTwin 2.0 C2R, SwiftWAM outperforms matched from-scratch baselines across clean, 2D-augmented, and same-trajectory 3D re-rendered pro…</td><td><a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></td></tr><tr><td><b>0.5</b></td><td>reported value</td><td>On RoboTwin 2.0 C2R, SwiftWAM outperforms matched from-scratch baselines across clean, 2D-augmented, and same-trajectory 3D re-rendered pro…</td><td><a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></td></tr><tr><td><b>0.85</b></td><td>reported value (B)</td><td>Across the LIBERO family, a 0.85B SwiftWAM outperforms all standard-trained pretrained models on natural-language paraphrasing without para…</td><td><a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></td></tr><tr><td><b>80.7</b></td><td>reported value (%)</td><td>Across the LIBERO family, a 0.85B SwiftWAM outperforms all standard-trained pretrained models on natural-language paraphrasing without para…</td><td><a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></td></tr><tr><td><b>12.4</b></td><td>reported value (B)</td><td>Across the LIBERO family, a 0.85B SwiftWAM outperforms all standard-trained pretrained models on natural-language paraphrasing without para…</td><td><a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></td></tr></tbody>
+      </table></div>
+      
+      <h3>Flagged unsupported claims</h3><ul><li>claimed_novelty: little lexical support in abstract</li></ul>
+      
+
+      
+      
+      <h2>Buildability analysis</h2>
+      <div class="ratings">
+        <div class="rating"><span class="big">2/5</span><span>Reproducibility difficulty</span><p class="small">baseline: method requires re-implementation from the abstract; -1: code link found in metadata</p></div>
+        <div class="rating"><span class="big">4/5</span><span>Application potential</span><p class="small">baseline: potential for adaptation is plausible but unverified; +1: existing code lowers adoption cost; +1: practical cues: real-time, efficient, control</p></div>
+      </div>
+      <dl class="kv">
+        <dt>Method family</dt><dd>—</dd>
+        <dt>Algorithm steps</dt><dd><ol><li>To find the most efficient form of a WAM, we present SwiftWAM (and its low-latency asynchronous variant SwiftWAM-Async), a minimal latent flow-matching WAM trained from scratch on frozen compact visual features.</li><li>At each step, SwiftWAM advances dense near-term and sparse far-horizon slots with a single rolling denoising step and passes only the near-term plan to a language-blind inverse dynamics model (IDM), while natively suppor</li></ol></dd>
+        <dt>Inputs</dt><dd>paper abstract and metadata</dd>
+        <dt>Outputs</dt><dd>measured properties / benchmark results; REPRODUCTION_REPORT.md</dd>
+        <dt>Compute needs</dt><dd>GPU-scale training/inference likely; prototype uses CPU-reduced toy setting.</dd>
+        <dt>Datasets</dt><dd>—</dd>
+        <dt>Existing code</dt><dd><a href="https://github.com/DAGroup-PKU/SwiftWAM" rel="noopener">https://github.com/DAGroup-PKU/SwiftWAM</a></dd>
+        <dt>Reported results</dt><dd><ul><li>reported value: <b>2.0</b> — <a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></li><li>reported value (%): <b>78.7</b> — <a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></li><li>reported value: <b>0.5</b> — <a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></li><li>reported value (B): <b>0.85</b> — <a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></li><li>reported value (%): <b>80.7</b> — <a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></li><li>reported value (B): <b>12.4</b> — <a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">source ↗</a></li></ul></dd>
+      </dl>
+      
+    </article>
+  </div>
+  <aside>
+    <div class="card">
+      <h3>Score breakdown</h3>
+      <ul class="factors">
+        
+        <li><div class="frow"><span>recency</span><b>0.235</b></div>
+          <div class="bar"><i style="width: 23.5%"></i></div>
+          <p class="small muted">age 4d, half-life 45d</p></li>
+        
+        <li><div class="frow"><span>citation velocity</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">0.0 cites/yr, 0 total</p></li>
+        
+        <li><div class="frow"><span>author signal</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">0% match to configured author signals</p></li>
+        
+        <li><div class="frow"><span>venue signal</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">venue=unknown</p></li>
+        
+        <li><div class="frow"><span>code data</span><b>0.105</b></div>
+          <div class="bar"><i style="width: 10.5%"></i></div>
+          <p class="small muted">code=True, datasets=0</p></li>
+        
+        <li><div class="frow"><span>domain relevance</span><b>0.023</b></div>
+          <div class="bar"><i style="width: 2.3%"></i></div>
+          <p class="small muted">0 keyword hits, embedding similarity to 12 seeds</p></li>
+        
+      </ul>
+      <p class="small muted">score=0.3635: recency=0.235 (age 4d, half-life 45d); citation_velocity=0.000 (0.0 cites/yr, 0 total); author_signal=0.000 (0% match to configured author signals); venue_signal=0.000 (venue=unknown); code_data=0.105 (code=True, datasets=0); domain_relevance=0.023 (0 keyword hits, embedding similarity to 12 seeds)</p>
+    </div>
+    
+    <div class="card"><h3>Topics</h3>
+      <div class="trow"><a class="tag" href="/topics/orbital-mechanics/">Orbital Mechanics</a><span class="small muted">0.224</span></div><div class="trow"><a class="tag" href="/topics/guidance-navigation-control/">Guidance, Navigation &amp; Control</a><span class="small muted">0.222</span></div><div class="trow"><a class="tag" href="/topics/aerodynamics-cfd/">Aerodynamics &amp; CFD</a><span class="small muted">0.2</span></div>
+    </div>
+    
+    
+    <div class="card"><h3>Citation tracking</h3>
+      <p class="small">0 citations (0 influential), 0 cites/yr. Source: Semantic Scholar metadata (cached).</p>
+      <p class="small"><a href="https://arxiv.org/abs/2612.29342v1" rel="noopener">Original paper ↗</a></p>
+    </div>
+  </aside>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="w footin">
+    <div>
+      <strong>Research Forge — Aerospace</strong>
+      <p>Aerospace research: aerodynamics and CFD, guidance/navigation/control, orbital mechanics, structures and composites, UAV autonomy, space systems, hypersonics, aeroacoustics, and machine learning for flight dynamics.</p>
+      <p class="muted">Week 2026-W52 · 54 papers · 9 topics · 5 prototypes · 6 repos</p>
+    </div>
+    <div class="footlinks">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
+      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
+      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    </div>
+  </div>
+  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

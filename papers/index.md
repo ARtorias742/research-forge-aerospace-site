@@ -1,0 +1,56 @@
+# Papers — Aerospace Engineering
+
+- [ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation](/papers/2612-28978/index.md) — 2026-12-17 · 0 citations · score 0.390 · Guidance, Navigation & Control
+- [TETHER: Causal Plug-and-Play Refinement for Frozen Surgical Stereo Estimators](/papers/2612-29012/index.md) — 2026-12-17 · 0 citations · score 0.390 · Guidance, Navigation & Control
+- [DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](/papers/2612-29037/index.md) — 2026-12-17 · 0 citations · score 0.378 · Aerodynamics & CFD
+- [PEAR-Go: Learning to Use Robots Efficiently](/papers/2612-29072/index.md) — 2026-12-17 · 0 citations · score 0.368 · ML for Flight Dynamics
+- [Life in Higher Dimensions](/papers/2612-29177/index.md) — 2026-12-17 · 0 citations · score 0.366 · Guidance, Navigation & Control
+- [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation](/papers/2612-29342/index.md) — 2026-12-17 · 0 citations · score 0.363 · Orbital Mechanics
+- [The Geometry of Turbulence](/papers/2612-29079/index.md) — 2026-12-17 · 0 citations · score 0.325 · Aerodynamics & CFD
+- [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](/papers/2612-29333/index.md) — 2026-12-17 · 0 citations · score 0.303 · Guidance, Navigation & Control
+- [EMCoP: Efficient Multi-Task Cooperative Perception](/papers/2612-29142/index.md) — 2026-12-17 · 0 citations · score 0.298 · UAV & Autonomy
+- [Hybrid Analytic Differentiability for Physics Simulation](/papers/2612-29429/index.md) — 2026-12-17 · 0 citations · score 0.288 · ML for Flight Dynamics
+- [Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction](/papers/2612-28983/index.md) — 2026-12-17 · 0 citations · score 0.284 · Guidance, Navigation & Control
+- [Some Robots Downstairs: Do robots have a place in Sterile Processing?](/papers/2612-29047/index.md) — 2026-12-17 · 0 citations · score 0.284 · Aerodynamics & CFD
+- [Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics](/papers/2612-29337/index.md) — 2026-12-17 · 0 citations · score 0.281 · Aerodynamics & CFD
+- [Flow Policy Optimization with Steerable Editing](/papers/2612-29330/index.md) — 2026-12-17 · 0 citations · score 0.279 · Aerodynamics & CFD
+- [Integral Directional Forgetting Control of a Robot Manipulator with Time-Varying Parameters](/papers/2612-29392/index.md) — 2026-12-17 · 0 citations · score 0.279 · Guidance, Navigation & Control
+- [Matryoshka Semantic Learning: Goal-Oriented Wireless Communication](/papers/2612-29112/index.md) — 2026-12-17 · 0 citations · score 0.279 · Aerodynamics & CFD
+- [An approach to use safety assessment results at vehicle level to determine the safety impact at traffic level](/papers/2612-28951/index.md) — 2026-12-17 · 0 citations · score 0.279 · Guidance, Navigation & Control
+- [DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies](/papers/2612-29367/index.md) — 2026-12-17 · 0 citations · score 0.277 · Guidance, Navigation & Control
+- [A Riemannian view on topology optimization](/papers/2612-29106/index.md) — 2026-12-17 · 0 citations · score 0.276 · Aerodynamics & CFD
+- [Phase-specific evaluation of Virtual Preparation and Commissioning - Two industrial cases](/papers/2612-29230/index.md) — 2026-12-17 · 0 citations · score 0.276 · Aerodynamics & CFD
+- [Verifying Invariance of ReLU Neural Network Control Systems via Constrained Zonotopes](/papers/2612-29361/index.md) — 2026-12-17 · 0 citations · score 0.276 · Aerodynamics & CFD
+- [URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes](/papers/2612-29055/index.md) — 2026-12-17 · 0 citations · score 0.275 · Guidance, Navigation & Control
+- [Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving](/papers/2612-29249/index.md) — 2026-12-17 · 0 citations · score 0.275 · Aerodynamics & CFD
+- [Multi-Robot Pushing with Differential Drive Dynamics in Cluttered Scenes](/papers/2612-29101/index.md) — 2026-12-17 · 0 citations · score 0.275 · Aerodynamics & CFD
+- [Multi-Timescale Thermal Doyle-Fuller-Newman Model of LiFePO4 4680 Cells for Dynamic Loads from Milliseconds to Hours](/papers/2612-28995/index.md) — 2026-12-17 · 0 citations · score 0.274 · Aerodynamics & CFD
+- [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](/papers/2612-29351/index.md) — 2026-12-17 · 0 citations · score 0.274 · Guidance, Navigation & Control
+- [WAMology: What Matters in World Action Modeling](/papers/2612-29375/index.md) — 2026-12-17 · 0 citations · score 0.273 · Aerodynamics & CFD
+- [Control of Hybrid Heat Dynamics on Metric Graphs with Localized Stochastic Perturbations](/papers/2612-29049/index.md) — 2026-12-17 · 0 citations · score 0.273 · Aerodynamics & CFD
+- [Executable contracts and version selection govern capability retention in artificial intelligence agents](/papers/2612-29296/index.md) — 2026-12-17 · 0 citations · score 0.272 · Guidance, Navigation & Control
+- [Transfer Learning of a Neural Ship Hydrodynamics Surrogate across Vessel Families](/papers/2612-29083/index.md) — 2026-12-17 · 0 citations · score 0.271 · Aerodynamics & CFD
+- [Why physics-informed neural networks smear shocks: an analysis of the $L^2$ residual loss](/papers/2612-29023/index.md) — 2026-12-17 · 0 citations · score 0.269 · ML for Flight Dynamics
+- [DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training](/papers/2612-29272/index.md) — 2026-12-17 · 0 citations · score 0.269 · Aerodynamics & CFD
+- [Acoustic focusing of millimetre-scale particles at finite Reynolds number](/papers/2612-29335/index.md) — 2026-12-17 · 0 citations · score 0.269 · Aerodynamics & CFD
+- [Maximizing Early Work on Identical Parallel Machines via the Configuration LP](/papers/2612-29277/index.md) — 2026-12-17 · 0 citations · score 0.268 · Hypersonics
+- [HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks](/papers/2612-29099/index.md) — 2026-12-17 · 0 citations · score 0.267 · Guidance, Navigation & Control
+- [Imitative Autonomous Play for Robotic World Model Data Collection](/papers/2612-29261/index.md) — 2026-12-17 · 0 citations · score 0.267 · UAV & Autonomy
+- [Multiscale Metric Optimal Transport (MuMOT): scalable computation with certified cost accuracy for intrinsically low-dimensional distributions](/papers/2612-28994/index.md) — 2026-12-17 · 0 citations · score 0.267 · Guidance, Navigation & Control
+- [Efficient high-order ADER-TR finite-volume schemes for the multidimensional compressible Euler equations on multiple GPUs](/papers/2612-29294/index.md) — 2026-12-17 · 0 citations · score 0.266 · Aerodynamics & CFD
+- [What Your Policy Cannot See: Robot Data Curation via Observability Estimation](/papers/2612-29411/index.md) — 2026-12-17 · 0 citations · score 0.266 · Guidance, Navigation & Control
+- [MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models](/papers/2612-29267/index.md) — 2026-12-17 · 0 citations · score 0.264 · UAV & Autonomy
+- [DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network](/papers/2612-29191/index.md) — 2026-12-17 · 0 citations · score 0.264 · Guidance, Navigation & Control
+- [Optimal Transport, Signaling Structure and Global Bounds for Witsenhausen's Counterexample](/papers/2612-29310/index.md) — 2026-12-17 · 0 citations · score 0.263 · Guidance, Navigation & Control
+- [Tail2Drive: A Collaborative Benchmark for Long-Tail Driving](/papers/2612-29206/index.md) — 2026-12-17 · 0 citations · score 0.263 · Aerodynamics & CFD
+- [Start-up vortex at the edge of an accelerating disc](/papers/2612-29109/index.md) — 2026-12-17 · 0 citations · score 0.263 · Aerodynamics & CFD
+- [Quantum Interior Point Methods for Second-Order Cone Optimization Problems](/papers/2612-29163/index.md) — 2026-12-17 · 0 citations · score 0.260 · Orbital Mechanics
+- [Curvilinear search via constraint curvature](/papers/2612-29158/index.md) — 2026-12-17 · 0 citations · score 0.258 · Aerodynamics & CFD
+- [Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference](/papers/2612-29141/index.md) — 2026-12-17 · 0 citations · score 0.258 · Aerodynamics & CFD
+- [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning](/papers/2612-29441/index.md) — 2026-12-17 · 0 citations · score 0.256 · UAV & Autonomy
+- [Generalized Mean Reflected Mass for Subspace-Aware Robot Motion and Impact Evaluation](/papers/2612-28982/index.md) — 2026-12-17 · 0 citations · score 0.256 · Guidance, Navigation & Control
+- [Feedback-Controlled Step-Size Damping for Lower Confidence Bound Bayesian Optimization](/papers/2612-29036/index.md) — 2026-12-17 · 0 citations · score 0.255 · Guidance, Navigation & Control
+- [Six-Degree-of-Freedom Motion Emulation for Data-Driven Modeling of Underwater Vehicles](/papers/2501-17018/index.md) — 2025-01-28 · 0 citations · score 0.065 · Guidance, Navigation & Control
+- [Autonomous Six-Degree-of-Freedom Spacecraft Docking Maneuvers via Reinforcement Learning](/papers/2008-03215/index.md) — 2020-08-07 · 0 citations · score 0.065 · Guidance, Navigation & Control
+- [Optimal Low-Thrust Orbit Transfers Made Easy: A Direct Approach](/papers/2101-08160/index.md) — 2021-01-20 · 0 citations · score 0.047 · Orbital Mechanics
+- [An algebraic approach to the minimum-cost multi-impulse orbit transfer problem](/papers/1508-02243/index.md) — 2015-08-10 · 0 citations · score 0.032 · Aerodynamics & CFD

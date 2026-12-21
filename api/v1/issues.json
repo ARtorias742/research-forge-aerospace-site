@@ -1,0 +1,126 @@
+{
+  "domain": "aerospace",
+  "issues": [
+    {
+      "week": "2026-W52",
+      "title": "Weekly Letter — 2026-W52",
+      "date": "2026-12-21",
+      "paper_ids": [
+        "2612.28978",
+        "2612.29012",
+        "2612.29037",
+        "2612.29072",
+        "2612.29177",
+        "2612.29342",
+        "2612.29079",
+        "2612.29333",
+        "2612.29142",
+        "2612.29429",
+        "2612.28983",
+        "2612.29047",
+        "2612.29337",
+        "2612.29330",
+        "2612.29392",
+        "2612.29112",
+        "2612.28951",
+        "2612.29367",
+        "2612.29106",
+        "2612.29230",
+        "2612.29361",
+        "2612.29055",
+        "2612.29249",
+        "2612.29101",
+        "2612.28995",
+        "2612.29351",
+        "2612.29375",
+        "2612.29049",
+        "2612.29296",
+        "2612.29083",
+        "2612.29023",
+        "2612.29272",
+        "2612.29335",
+        "2612.29277",
+        "2612.29099",
+        "2612.29261",
+        "2612.28994",
+        "2612.29294",
+        "2612.29411",
+        "2612.29267",
+        "2612.29191",
+        "2612.29310",
+        "2612.29206",
+        "2612.29109",
+        "2612.29163",
+        "2612.29158",
+        "2612.29141",
+        "2612.29441",
+        "2612.28982",
+        "2612.29036",
+        "2501.17018",
+        "2008.03215",
+        "2101.08160",
+        "1508.02243"
+      ],
+      "top_picks": [
+        {
+          "paper_id": "2612.28978",
+          "rank": 1,
+          "title": "ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation",
+          "score": 0.390143,
+          "topics": [
+            "guidance-navigation-control"
+          ],
+          "one_line": "With a fixed architecture, multi-step force inputs boost eight-task mean success by 11.50 percentage points (pp) over a single step."
+        },
+        {
+          "paper_id": "2612.29012",
+          "rank": 2,
+          "title": "TETHER: Causal Plug-and-Play Refinement for Frozen Surgical Stereo Estimators",
+          "score": 0.39006,
+          "topics": [
+            "guidance-navigation-control",
+            "uav-autonomy",
+            "aerodynamics-cfd"
+          ],
+          "one_line": "We present TETHER, a 154,874-parameter causal plug-and-play refiner that uses only a frozen estimator's disparity and shared motion evidence to predict a per-pixel mixing weight that bounds the refine"
+        },
+        {
+          "paper_id": "2612.29037",
+          "rank": 3,
+          "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+          "score": 0.378011,
+          "topics": [
+            "aerodynamics-cfd",
+            "guidance-navigation-control",
+            "aeroacoustics"
+          ],
+          "one_line": "Can direct prediction reduce computation while preserving control performance?"
+        }
+      ],
+      "rising_topics": [
+        {
+          "topic": "aerodynamics-cfd",
+          "count": 40
+        },
+        {
+          "topic": "guidance-navigation-control",
+          "count": 38
+        },
+        {
+          "topic": "uav-autonomy",
+          "count": 13
+        },
+        {
+          "topic": "ml-flight-dynamics",
+          "count": 9
+        },
+        {
+          "topic": "orbital-mechanics",
+          "count": 7
+        }
+      ],
+      "text": "Weekly Letter 2026-W52: 54 papers ranked. Top picks: #1 ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation; #2 TETHER: Causal Plug-and-Play Refinement for Frozen Surgical Stereo Estimators; #3 DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising. Active topics: aerodynamics-cfd (40), guidance-navigation-control (38), uav-autonomy (13), ml-flight-dynamics (9), orbital-mechanics (7).",
+      "issue_number": 1
+    }
+  ]
+}

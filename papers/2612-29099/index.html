@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks · Research Forge — Aerospace</title>
+  <meta name="description" content="HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks — Agentic robots place a frozen vision-language model in the control loop, promising generality where a new task requires only a new instruction. However, leadin…">
+  <link rel="canonical" href="/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="describedby" href="/llms.txt" type="text/plain" title="Site index for AI (llms.txt)">
+  <link rel="alternate" type="application/rss+xml" title="Weekly Letter (RSS)" href="/feed.xml">
+  <link rel="alternate" type="text/markdown" href="/papers/2612-29099/index.md" title="This page as Markdown">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="w barin">
+    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Aerospace</span></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
+      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="mast w tight">
+  <nav class="crumbs"><a href="/">Home</a> / <a href="/papers/">Papers</a> / arxiv:2612.29099</nav>
+  <div class="kicker"><a href="/topics/guidance-navigation-control/">Guidance, Navigation &amp; Control</a> · Rank #35</div>
+  <h1>HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks</h1>
+  <p class="authors">Baorui Ma, Qihao Sun, Jiahui Yang, Zhiqiang Wang, Zheyuan Jiang, Chen Yu</p>
+  <div class="mast-meta">
+    <span>Released <b>2026-12-17</b></span>
+    <span>Citations <b>0</b></span>
+    <span>Influential <b>0</b></span>
+    <span>Score <b>0.2674</b></span>
+  </div>
+  <div class="actions">
+    <a class="btn pri" href="https://arxiv.org/abs/2612.29099v1" rel="noopener">Read the paper ↗</a>
+    <a class="btn" href="https://arxiv.org/pdf/2612.29099v1" rel="noopener">PDF ↗</a>
+    <a class="btn" href="/papers/2612-29099/index.md">View as Markdown</a>
+    <a class="btn" href="/llms.txt">Site index for AI</a>
+  </div>
+</section>
+<section class="w grid2">
+  <div>
+    <article class="prose">
+      <h2>Abstract</h2>
+      <p>Agentic robots place a frozen vision-language model in the control loop, promising generality where a new task requires only a new instruction. However, leading agents rely on per-task programs, skill pages, and practice memories, memorizing scene-tuned execution details that fail to transfer across tasks or novel objects. Our analysis of released agents places the bottleneck in execution rather than reasoning, as these per-task priors prove critical not over long horizons but in fine-grained contact and part mating, where most agents fail. This failure stems from encoding policies as code while leaving the physical environment unmodeled. Without tracking scene and grasped objects to validate motions before execution, agents detect unexpected contacts or missed grasps only in subsequent observations, precluding recovery. We therefore propose WorldRUA, a two-level agentic robot whose shared capability level models the robot embodiment, scene geometry, and grasped objects as an explicit state in code. Within each episode, an inner loop writes this state from calibrated RGB views, validates candidate trajectories via zero-step dry runs before execution, and corrects the state online through wrist-camera finger aperture sensing and contact reflexes. At the task level, specification reduces to the success criterion and at most five optional textual hints free of numerical values. Without practice, per-task programs, or depth input, WorldRUA achieves 71.74% success without hints and 74.44% with hints on RoboDojo, surpassing the 68.87% official leader, and transfers zero-shot to 126 unseen RoboVoLo tasks at 89.7%. Code will be released publicly.</p>
+      
+
+      
+      
+      <h2>Structured summary</h2>
+      <div class="warnbox">Generated by the pipeline from the abstract with model <code>mock-summarizer-v1</code> (confidence 0.95). Original wording; every key number links to its source. </div>
+      <dl class="kv">
+        <dt>Problem</dt><dd>However, leading agents rely on per-task programs, skill pages, and practice memories, memorizing scene-tuned execution details that fail to transfer across tasks or novel objects.</dd>
+        <dt>Method</dt><dd>However, leading agents rely on per-task programs, skill pages, and practice memories, memorizing scene-tuned execution details that fail to transfer across tasks or novel objects.</dd>
+        <dt>Key result</dt><dd>At the task level, specification reduces to the success criterion and at most five optional textual hints free of numerical values.</dd>
+        <dt>Claimed novelty</dt><dd>Agentic robots place a frozen vision-language model in the control loop, promising generality where a new task requires only a new instruction.</dd>
+        <dt>Assumptions</dt><dd><ul><li>Not explicitly stated in the abstract.</li></ul></dd>
+        <dt>Limitations</dt><dd><ul><li>However, leading agents rely on per-task programs, skill pages, and practice memories, memorizing scene-tuned execution details that fail to transfer across tasks or novel objects.</li><li>Our analysis of released agents places the bottleneck in execution rather than reasoning, as these per-task priors prove critical not over long horizons but in fine-grained contact and part mating, where most agents fail.</li><li>This failure stems from encoding policies as code while leaving the physical environment unmodeled.</li></ul></dd>
+        <dt>Datasets</dt><dd>—</dd>
+        
+      </dl>
+      
+      <h3>Key numbers</h3>
+      <div class="tablewrap"><table class="tbl">
+        <thead><tr><th>Value</th><th>Metric</th><th>Context</th><th>Source</th></tr></thead>
+        <tbody><tr><td><b>71.74</b></td><td>reported value (%)</td><td>Without practice, per-task programs, or depth input, WorldRUA achieves 71.74% success without hints and 74.44% with hints on RoboDojo, surp…</td><td><a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">source ↗</a></td></tr><tr><td><b>74.44</b></td><td>reported value (%)</td><td>Without practice, per-task programs, or depth input, WorldRUA achieves 71.74% success without hints and 74.44% with hints on RoboDojo, surp…</td><td><a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">source ↗</a></td></tr><tr><td><b>68.87</b></td><td>reported value (%)</td><td>Without practice, per-task programs, or depth input, WorldRUA achieves 71.74% success without hints and 74.44% with hints on RoboDojo, surp…</td><td><a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">source ↗</a></td></tr><tr><td><b>126</b></td><td>reported value</td><td>Without practice, per-task programs, or depth input, WorldRUA achieves 71.74% success without hints and 74.44% with hints on RoboDojo, surp…</td><td><a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">source ↗</a></td></tr><tr><td><b>89.7</b></td><td>reported value (%)</td><td>Without practice, per-task programs, or depth input, WorldRUA achieves 71.74% success without hints and 74.44% with hints on RoboDojo, surp…</td><td><a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">source ↗</a></td></tr></tbody>
+      </table></div>
+      
+      
+      
+
+      
+      
+      <h2>Buildability analysis</h2>
+      <div class="ratings">
+        <div class="rating"><span class="big">3/5</span><span>Reproducibility difficulty</span><p class="small">baseline: method requires re-implementation from the abstract; +1: no code link found; -1: matches a domain prototype template (kalman_navigation)</p></div>
+        <div class="rating"><span class="big">4/5</span><span>Application potential</span><p class="small">baseline: potential for adaptation is plausible but unverified; +1: aligned with a practical prototype template (kalman_navigation); +1: practical cues: control</p></div>
+      </div>
+      <dl class="kv">
+        <dt>Method family</dt><dd>kalman_navigation</dd>
+        <dt>Algorithm steps</dt><dd><ol><li>We therefore propose WorldRUA, a two-level agentic robot whose shared capability level models the robot embodiment, scene geometry, and grasped objects as an explicit state in code.</li><li>Within each episode, an inner loop writes this state from calibrated RGB views, validates candidate trajectories via zero-step dry runs before execution, and corrects the state online through wrist-camera finger aperture</li></ol></dd>
+        <dt>Inputs</dt><dd>paper abstract and metadata; toy/synthetic inputs per template kalman_navigation</dd>
+        <dt>Outputs</dt><dd>measured properties / benchmark results; REPRODUCTION_REPORT.md</dd>
+        <dt>Compute needs</dt><dd>CPU-sufficient prototype; original compute not fully specified in the abstract.</dd>
+        <dt>Datasets</dt><dd>—</dd>
+        
+        <dt>Reported results</dt><dd><ul><li>reported value (%): <b>71.74</b> — <a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">source ↗</a></li><li>reported value (%): <b>74.44</b> — <a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">source ↗</a></li><li>reported value (%): <b>68.87</b> — <a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">source ↗</a></li><li>reported value: <b>126</b> — <a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">source ↗</a></li><li>reported value (%): <b>89.7</b> — <a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">source ↗</a></li></ul></dd>
+      </dl>
+      
+    </article>
+  </div>
+  <aside>
+    <div class="card">
+      <h3>Score breakdown</h3>
+      <ul class="factors">
+        
+        <li><div class="frow"><span>recency</span><b>0.235</b></div>
+          <div class="bar"><i style="width: 23.5%"></i></div>
+          <p class="small muted">age 4d, half-life 45d</p></li>
+        
+        <li><div class="frow"><span>citation velocity</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">0.0 cites/yr, 0 total</p></li>
+        
+        <li><div class="frow"><span>author signal</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">0% match to configured author signals</p></li>
+        
+        <li><div class="frow"><span>venue signal</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">venue=unknown</p></li>
+        
+        <li><div class="frow"><span>code data</span><b>0.000</b></div>
+          <div class="bar"><i style="width: 0%"></i></div>
+          <p class="small muted">code=False, datasets=0</p></li>
+        
+        <li><div class="frow"><span>domain relevance</span><b>0.032</b></div>
+          <div class="bar"><i style="width: 3.2%"></i></div>
+          <p class="small muted">0 keyword hits, embedding similarity to 12 seeds</p></li>
+        
+      </ul>
+      <p class="small muted">score=0.2674: recency=0.235 (age 4d, half-life 45d); citation_velocity=0.000 (0.0 cites/yr, 0 total); author_signal=0.000 (0% match to configured author signals); venue_signal=0.000 (venue=unknown); code_data=0.000 (code=False, datasets=0); domain_relevance=0.032 (0 keyword hits, embedding similarity to 12 seeds)</p>
+    </div>
+    
+    <div class="card"><h3>Topics</h3>
+      <div class="trow"><a class="tag" href="/topics/guidance-navigation-control/">Guidance, Navigation &amp; Control</a><span class="small muted">0.263</span></div><div class="trow"><a class="tag" href="/topics/aerodynamics-cfd/">Aerodynamics &amp; CFD</a><span class="small muted">0.2</span></div>
+    </div>
+    
+    
+    <div class="card"><h3>Citation tracking</h3>
+      <p class="small">0 citations (0 influential), 0 cites/yr. Source: Semantic Scholar metadata (cached).</p>
+      <p class="small"><a href="https://arxiv.org/abs/2612.29099v1" rel="noopener">Original paper ↗</a></p>
+    </div>
+  </aside>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="w footin">
+    <div>
+      <strong>Research Forge — Aerospace</strong>
+      <p>Aerospace research: aerodynamics and CFD, guidance/navigation/control, orbital mechanics, structures and composites, UAV autonomy, space systems, hypersonics, aeroacoustics, and machine learning for flight dynamics.</p>
+      <p class="muted">Week 2026-W52 · 54 papers · 9 topics · 5 prototypes · 6 repos</p>
+    </div>
+    <div class="footlinks">
+      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
+      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
+      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    </div>
+  </div>
+  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
