@@ -3,7 +3,7 @@
   "domain": "aerospace",
   "description": "Aerospace research: aerodynamics and CFD, guidance/navigation/control, orbital mechanics, structures and composites, UAV autonomy, space systems, hypersonics, aeroacoustics, and machine learning for flight dynamics.",
   "updated": "2026-12-21",
-  "build": "2026-12-21T09:13:31.994329+00:00",
+  "build": "2026-12-21T10:36:16.178394+00:00",
   "counts": {
     "papers": 54,
     "topics": 9,
