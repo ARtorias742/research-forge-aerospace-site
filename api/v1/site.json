@@ -1,9 +1,10 @@
 {
+  "base": "/research-forge-aerospace-site",
   "domain": "aerospace",
   "title": "Aerospace Engineering",
   "site_title": "Research Forge — Aerospace",
   "description": "Aerospace research: aerodynamics and CFD, guidance/navigation/control, orbital mechanics, structures and composites, UAV autonomy, space systems, hypersonics, aeroacoustics, and machine learning for flight dynamics.",
-  "generated_at": "2026-12-21T08:52:01.408096+00:00",
+  "generated_at": "2026-12-21T09:02:24.105755+00:00",
   "week": "2026-W52",
   "counts": {
     "papers": 54,
@@ -41762,31 +41763,31 @@
   ],
   "nav": [
     {
-      "href": "/papers/",
+      "href": "/research-forge-aerospace-site/papers/",
       "label": "Papers"
     },
     {
-      "href": "/topics/",
+      "href": "/research-forge-aerospace-site/topics/",
       "label": "Topics"
     },
     {
-      "href": "/radar/",
+      "href": "/research-forge-aerospace-site/radar/",
       "label": "Radar"
     },
     {
-      "href": "/prototypes/",
+      "href": "/research-forge-aerospace-site/prototypes/",
       "label": "Prototypes"
     },
     {
-      "href": "/library/",
+      "href": "/research-forge-aerospace-site/library/",
       "label": "Library"
     },
     {
-      "href": "/issues/",
+      "href": "/research-forge-aerospace-site/issues/",
       "label": "Weekly Letter"
     },
     {
-      "href": "/about/",
+      "href": "/research-forge-aerospace-site/about/",
       "label": "About"
     }
   ]

@@ -1,6 +1,6 @@
 # Prototype: EMCoP: Efficient Multi-Task Cooperative Perception
 
-- Paper: [paper page](/papers/2612-29142/index.md)
+- Paper: [paper page](/research-forge-aerospace-site/papers/2612-29142/index.md)
 - Template: `trajectory_optimizer`
 - Reproduction status: **not_attempted**
 - Difficulty: 3/5 · Application potential: 4/5

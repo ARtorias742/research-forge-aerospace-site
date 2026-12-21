@@ -1,6 +1,6 @@
 # Prototype: Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction
 
-- Paper: [paper page](/papers/2612-28983/index.md)
+- Paper: [paper page](/research-forge-aerospace-site/papers/2612-28983/index.md)
 - Template: `kalman_navigation`
 - Reproduction status: **not_attempted**
 - Difficulty: 3/5 · Application potential: 4/5

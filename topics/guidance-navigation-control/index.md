@@ -2,41 +2,41 @@
 
 GNC, state estimation, flight control, autopilots.
 
-- [An algebraic approach to the minimum-cost multi-impulse orbit transfer problem](/papers/1508-02243/index.md) — score 0.032
-- [Autonomous Six-Degree-of-Freedom Spacecraft Docking Maneuvers via Reinforcement Learning](/papers/2008-03215/index.md) — score 0.065
-- [Optimal Low-Thrust Orbit Transfers Made Easy: A Direct Approach](/papers/2101-08160/index.md) — score 0.047
-- [Six-Degree-of-Freedom Motion Emulation for Data-Driven Modeling of Underwater Vehicles](/papers/2501-17018/index.md) — score 0.065
-- [An approach to use safety assessment results at vehicle level to determine the safety impact at traffic level](/papers/2612-28951/index.md) — score 0.279
-- [ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation](/papers/2612-28978/index.md) — score 0.390
-- [Generalized Mean Reflected Mass for Subspace-Aware Robot Motion and Impact Evaluation](/papers/2612-28982/index.md) — score 0.256
-- [Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction](/papers/2612-28983/index.md) — score 0.284
-- [Multiscale Metric Optimal Transport (MuMOT): scalable computation with certified cost accuracy for intrinsically low-dimensional distributions](/papers/2612-28994/index.md) — score 0.267
-- [TETHER: Causal Plug-and-Play Refinement for Frozen Surgical Stereo Estimators](/papers/2612-29012/index.md) — score 0.390
-- [Feedback-Controlled Step-Size Damping for Lower Confidence Bound Bayesian Optimization](/papers/2612-29036/index.md) — score 0.255
-- [DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](/papers/2612-29037/index.md) — score 0.378
-- [Control of Hybrid Heat Dynamics on Metric Graphs with Localized Stochastic Perturbations](/papers/2612-29049/index.md) — score 0.273
-- [URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes](/papers/2612-29055/index.md) — score 0.275
-- [PEAR-Go: Learning to Use Robots Efficiently](/papers/2612-29072/index.md) — score 0.368
-- [Transfer Learning of a Neural Ship Hydrodynamics Surrogate across Vessel Families](/papers/2612-29083/index.md) — score 0.271
-- [HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks](/papers/2612-29099/index.md) — score 0.267
-- [Start-up vortex at the edge of an accelerating disc](/papers/2612-29109/index.md) — score 0.263
-- [Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference](/papers/2612-29141/index.md) — score 0.258
-- [EMCoP: Efficient Multi-Task Cooperative Perception](/papers/2612-29142/index.md) — score 0.298
-- [Life in Higher Dimensions](/papers/2612-29177/index.md) — score 0.366
-- [DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network](/papers/2612-29191/index.md) — score 0.264
-- [Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving](/papers/2612-29249/index.md) — score 0.275
-- [Efficient high-order ADER-TR finite-volume schemes for the multidimensional compressible Euler equations on multiple GPUs](/papers/2612-29294/index.md) — score 0.266
-- [Executable contracts and version selection govern capability retention in artificial intelligence agents](/papers/2612-29296/index.md) — score 0.272
-- [Optimal Transport, Signaling Structure and Global Bounds for Witsenhausen's Counterexample](/papers/2612-29310/index.md) — score 0.263
-- [Flow Policy Optimization with Steerable Editing](/papers/2612-29330/index.md) — score 0.279
-- [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](/papers/2612-29333/index.md) — score 0.303
-- [Acoustic focusing of millimetre-scale particles at finite Reynolds number](/papers/2612-29335/index.md) — score 0.269
-- [Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics](/papers/2612-29337/index.md) — score 0.281
-- [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation](/papers/2612-29342/index.md) — score 0.363
-- [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](/papers/2612-29351/index.md) — score 0.274
-- [Verifying Invariance of ReLU Neural Network Control Systems via Constrained Zonotopes](/papers/2612-29361/index.md) — score 0.276
-- [DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies](/papers/2612-29367/index.md) — score 0.277
-- [Integral Directional Forgetting Control of a Robot Manipulator with Time-Varying Parameters](/papers/2612-29392/index.md) — score 0.279
-- [What Your Policy Cannot See: Robot Data Curation via Observability Estimation](/papers/2612-29411/index.md) — score 0.266
-- [Hybrid Analytic Differentiability for Physics Simulation](/papers/2612-29429/index.md) — score 0.288
-- [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning](/papers/2612-29441/index.md) — score 0.256
+- [An algebraic approach to the minimum-cost multi-impulse orbit transfer problem](/research-forge-aerospace-site/papers/1508-02243/index.md) — score 0.032
+- [Autonomous Six-Degree-of-Freedom Spacecraft Docking Maneuvers via Reinforcement Learning](/research-forge-aerospace-site/papers/2008-03215/index.md) — score 0.065
+- [Optimal Low-Thrust Orbit Transfers Made Easy: A Direct Approach](/research-forge-aerospace-site/papers/2101-08160/index.md) — score 0.047
+- [Six-Degree-of-Freedom Motion Emulation for Data-Driven Modeling of Underwater Vehicles](/research-forge-aerospace-site/papers/2501-17018/index.md) — score 0.065
+- [An approach to use safety assessment results at vehicle level to determine the safety impact at traffic level](/research-forge-aerospace-site/papers/2612-28951/index.md) — score 0.279
+- [ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation](/research-forge-aerospace-site/papers/2612-28978/index.md) — score 0.390
+- [Generalized Mean Reflected Mass for Subspace-Aware Robot Motion and Impact Evaluation](/research-forge-aerospace-site/papers/2612-28982/index.md) — score 0.256
+- [Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction](/research-forge-aerospace-site/papers/2612-28983/index.md) — score 0.284
+- [Multiscale Metric Optimal Transport (MuMOT): scalable computation with certified cost accuracy for intrinsically low-dimensional distributions](/research-forge-aerospace-site/papers/2612-28994/index.md) — score 0.267
+- [TETHER: Causal Plug-and-Play Refinement for Frozen Surgical Stereo Estimators](/research-forge-aerospace-site/papers/2612-29012/index.md) — score 0.390
+- [Feedback-Controlled Step-Size Damping for Lower Confidence Bound Bayesian Optimization](/research-forge-aerospace-site/papers/2612-29036/index.md) — score 0.255
+- [DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](/research-forge-aerospace-site/papers/2612-29037/index.md) — score 0.378
+- [Control of Hybrid Heat Dynamics on Metric Graphs with Localized Stochastic Perturbations](/research-forge-aerospace-site/papers/2612-29049/index.md) — score 0.273
+- [URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes](/research-forge-aerospace-site/papers/2612-29055/index.md) — score 0.275
+- [PEAR-Go: Learning to Use Robots Efficiently](/research-forge-aerospace-site/papers/2612-29072/index.md) — score 0.368
+- [Transfer Learning of a Neural Ship Hydrodynamics Surrogate across Vessel Families](/research-forge-aerospace-site/papers/2612-29083/index.md) — score 0.271
+- [HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks](/research-forge-aerospace-site/papers/2612-29099/index.md) — score 0.267
+- [Start-up vortex at the edge of an accelerating disc](/research-forge-aerospace-site/papers/2612-29109/index.md) — score 0.263
+- [Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference](/research-forge-aerospace-site/papers/2612-29141/index.md) — score 0.258
+- [EMCoP: Efficient Multi-Task Cooperative Perception](/research-forge-aerospace-site/papers/2612-29142/index.md) — score 0.298
+- [Life in Higher Dimensions](/research-forge-aerospace-site/papers/2612-29177/index.md) — score 0.366
+- [DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network](/research-forge-aerospace-site/papers/2612-29191/index.md) — score 0.264
+- [Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving](/research-forge-aerospace-site/papers/2612-29249/index.md) — score 0.275
+- [Efficient high-order ADER-TR finite-volume schemes for the multidimensional compressible Euler equations on multiple GPUs](/research-forge-aerospace-site/papers/2612-29294/index.md) — score 0.266
+- [Executable contracts and version selection govern capability retention in artificial intelligence agents](/research-forge-aerospace-site/papers/2612-29296/index.md) — score 0.272
+- [Optimal Transport, Signaling Structure and Global Bounds for Witsenhausen's Counterexample](/research-forge-aerospace-site/papers/2612-29310/index.md) — score 0.263
+- [Flow Policy Optimization with Steerable Editing](/research-forge-aerospace-site/papers/2612-29330/index.md) — score 0.279
+- [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](/research-forge-aerospace-site/papers/2612-29333/index.md) — score 0.303
+- [Acoustic focusing of millimetre-scale particles at finite Reynolds number](/research-forge-aerospace-site/papers/2612-29335/index.md) — score 0.269
+- [Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics](/research-forge-aerospace-site/papers/2612-29337/index.md) — score 0.281
+- [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation](/research-forge-aerospace-site/papers/2612-29342/index.md) — score 0.363
+- [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](/research-forge-aerospace-site/papers/2612-29351/index.md) — score 0.274
+- [Verifying Invariance of ReLU Neural Network Control Systems via Constrained Zonotopes](/research-forge-aerospace-site/papers/2612-29361/index.md) — score 0.276
+- [DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies](/research-forge-aerospace-site/papers/2612-29367/index.md) — score 0.277
+- [Integral Directional Forgetting Control of a Robot Manipulator with Time-Varying Parameters](/research-forge-aerospace-site/papers/2612-29392/index.md) — score 0.279
+- [What Your Policy Cannot See: Robot Data Curation via Observability Estimation](/research-forge-aerospace-site/papers/2612-29411/index.md) — score 0.266
+- [Hybrid Analytic Differentiability for Physics Simulation](/research-forge-aerospace-site/papers/2612-29429/index.md) — score 0.288
+- [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning](/research-forge-aerospace-site/papers/2612-29441/index.md) — score 0.256

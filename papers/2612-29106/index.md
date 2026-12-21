@@ -44,5 +44,5 @@ Level set methods based on the topological derivative, density methods such as m
 ## Prototype
 
 - Status: **not_attempted** · Template: `airfoil_surrogate`
-- [Prototype page](/prototypes/2612-29106/index.md)
-- [REPRODUCTION_REPORT.md](/prototypes/2612-29106/index.md#reproduction-report)
+- [Prototype page](/research-forge-aerospace-site/prototypes/2612-29106/index.md)
+- [REPRODUCTION_REPORT.md](/research-forge-aerospace-site/prototypes/2612-29106/index.md#reproduction-report)

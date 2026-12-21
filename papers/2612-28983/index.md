@@ -45,5 +45,5 @@ Scaling embodied intelligence requires extensive interaction with the physical w
 ## Prototype
 
 - Status: **not_attempted** · Template: `kalman_navigation`
-- [Prototype page](/prototypes/2612-28983/index.md)
-- [REPRODUCTION_REPORT.md](/prototypes/2612-28983/index.md#reproduction-report)
+- [Prototype page](/research-forge-aerospace-site/prototypes/2612-28983/index.md)
+- [REPRODUCTION_REPORT.md](/research-forge-aerospace-site/prototypes/2612-28983/index.md#reproduction-report)

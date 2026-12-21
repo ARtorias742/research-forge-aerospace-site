@@ -4,7 +4,7 @@
     {
       "id": "2612.28978",
       "title": "ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation",
-      "url": "/papers/2612-28978/",
+      "url": "/research-forge-aerospace-site/papers/2612-28978/",
       "topics": [
         "guidance-navigation-control"
       ],
@@ -15,7 +15,7 @@
     {
       "id": "2612.29012",
       "title": "TETHER: Causal Plug-and-Play Refinement for Frozen Surgical Stereo Estimators",
-      "url": "/papers/2612-29012/",
+      "url": "/research-forge-aerospace-site/papers/2612-29012/",
       "topics": [
         "guidance-navigation-control",
         "uav-autonomy",
@@ -28,7 +28,7 @@
     {
       "id": "2612.29037",
       "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
-      "url": "/papers/2612-29037/",
+      "url": "/research-forge-aerospace-site/papers/2612-29037/",
       "topics": [
         "aerodynamics-cfd",
         "guidance-navigation-control",
@@ -41,7 +41,7 @@
     {
       "id": "2612.29072",
       "title": "PEAR-Go: Learning to Use Robots Efficiently",
-      "url": "/papers/2612-29072/",
+      "url": "/research-forge-aerospace-site/papers/2612-29072/",
       "topics": [
         "ml-flight-dynamics",
         "uav-autonomy",
@@ -54,7 +54,7 @@
     {
       "id": "2612.29177",
       "title": "Life in Higher Dimensions",
-      "url": "/papers/2612-29177/",
+      "url": "/research-forge-aerospace-site/papers/2612-29177/",
       "topics": [
         "guidance-navigation-control"
       ],
@@ -65,7 +65,7 @@
     {
       "id": "2612.29342",
       "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
-      "url": "/papers/2612-29342/",
+      "url": "/research-forge-aerospace-site/papers/2612-29342/",
       "topics": [
         "orbital-mechanics",
         "guidance-navigation-control",
@@ -78,7 +78,7 @@
     {
       "id": "2612.29079",
       "title": "The Geometry of Turbulence",
-      "url": "/papers/2612-29079/",
+      "url": "/research-forge-aerospace-site/papers/2612-29079/",
       "topics": [
         "aerodynamics-cfd",
         "aeroacoustics"
@@ -90,7 +90,7 @@
     {
       "id": "2612.29333",
       "title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
-      "url": "/papers/2612-29333/",
+      "url": "/research-forge-aerospace-site/papers/2612-29333/",
       "topics": [
         "guidance-navigation-control",
         "ml-flight-dynamics"
@@ -102,7 +102,7 @@
     {
       "id": "2612.29142",
       "title": "EMCoP: Efficient Multi-Task Cooperative Perception",
-      "url": "/papers/2612-29142/",
+      "url": "/research-forge-aerospace-site/papers/2612-29142/",
       "topics": [
         "uav-autonomy",
         "guidance-navigation-control"
@@ -114,7 +114,7 @@
     {
       "id": "2612.29429",
       "title": "Hybrid Analytic Differentiability for Physics Simulation",
-      "url": "/papers/2612-29429/",
+      "url": "/research-forge-aerospace-site/papers/2612-29429/",
       "topics": [
         "ml-flight-dynamics",
         "guidance-navigation-control"
@@ -126,7 +126,7 @@
     {
       "id": "2612.28983",
       "title": "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction",
-      "url": "/papers/2612-28983/",
+      "url": "/research-forge-aerospace-site/papers/2612-28983/",
       "topics": [
         "guidance-navigation-control",
         "uav-autonomy",
@@ -139,7 +139,7 @@
     {
       "id": "2612.29047",
       "title": "Some Robots Downstairs: Do robots have a place in Sterile Processing?",
-      "url": "/papers/2612-29047/",
+      "url": "/research-forge-aerospace-site/papers/2612-29047/",
       "topics": [
         "aerodynamics-cfd",
         "uav-autonomy"
@@ -151,7 +151,7 @@
     {
       "id": "2612.29337",
       "title": "Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics",
-      "url": "/papers/2612-29337/",
+      "url": "/research-forge-aerospace-site/papers/2612-29337/",
       "topics": [
         "aerodynamics-cfd",
         "guidance-navigation-control"
@@ -163,7 +163,7 @@
     {
       "id": "2612.29330",
       "title": "Flow Policy Optimization with Steerable Editing",
-      "url": "/papers/2612-29330/",
+      "url": "/research-forge-aerospace-site/papers/2612-29330/",
       "topics": [
         "aerodynamics-cfd",
         "uav-autonomy",
@@ -177,7 +177,7 @@
     {
       "id": "2612.29392",
       "title": "Integral Directional Forgetting Control of a Robot Manipulator with Time-Varying Parameters",
-      "url": "/papers/2612-29392/",
+      "url": "/research-forge-aerospace-site/papers/2612-29392/",
       "topics": [
         "guidance-navigation-control"
       ],
@@ -188,7 +188,7 @@
     {
       "id": "2612.29112",
       "title": "Matryoshka Semantic Learning: Goal-Oriented Wireless Communication",
-      "url": "/papers/2612-29112/",
+      "url": "/research-forge-aerospace-site/papers/2612-29112/",
       "topics": [
         "aerodynamics-cfd"
       ],
@@ -199,7 +199,7 @@
     {
       "id": "2612.28951",
       "title": "An approach to use safety assessment results at vehicle level to determine the safety impact at traffic level",
-      "url": "/papers/2612-28951/",
+      "url": "/research-forge-aerospace-site/papers/2612-28951/",
       "topics": [
         "guidance-navigation-control",
         "aerodynamics-cfd"
@@ -211,7 +211,7 @@
     {
       "id": "2612.29367",
       "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
-      "url": "/papers/2612-29367/",
+      "url": "/research-forge-aerospace-site/papers/2612-29367/",
       "topics": [
         "guidance-navigation-control",
         "uav-autonomy"
@@ -223,7 +223,7 @@
     {
       "id": "2612.29106",
       "title": "A Riemannian view on topology optimization",
-      "url": "/papers/2612-29106/",
+      "url": "/research-forge-aerospace-site/papers/2612-29106/",
       "topics": [
         "aerodynamics-cfd"
       ],
@@ -234,7 +234,7 @@
     {
       "id": "2612.29230",
       "title": "Phase-specific evaluation of Virtual Preparation and Commissioning - Two industrial cases",
-      "url": "/papers/2612-29230/",
+      "url": "/research-forge-aerospace-site/papers/2612-29230/",
       "topics": [
         "aerodynamics-cfd",
         "structures-composites"
@@ -246,7 +246,7 @@
     {
       "id": "2612.29361",
       "title": "Verifying Invariance of ReLU Neural Network Control Systems via Constrained Zonotopes",
-      "url": "/papers/2612-29361/",
+      "url": "/research-forge-aerospace-site/papers/2612-29361/",
       "topics": [
         "aerodynamics-cfd",
         "guidance-navigation-control",
@@ -259,7 +259,7 @@
     {
       "id": "2612.29055",
       "title": "URA: Universal Real-World Adaptation for Humanoid Motion Tracking in Minutes",
-      "url": "/papers/2612-29055/",
+      "url": "/research-forge-aerospace-site/papers/2612-29055/",
       "topics": [
         "guidance-navigation-control",
         "aerodynamics-cfd"
@@ -271,7 +271,7 @@
     {
       "id": "2612.29249",
       "title": "Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving",
-      "url": "/papers/2612-29249/",
+      "url": "/research-forge-aerospace-site/papers/2612-29249/",
       "topics": [
         "aerodynamics-cfd",
         "uav-autonomy",
@@ -285,7 +285,7 @@
     {
       "id": "2612.29101",
       "title": "Multi-Robot Pushing with Differential Drive Dynamics in Cluttered Scenes",
-      "url": "/papers/2612-29101/",
+      "url": "/research-forge-aerospace-site/papers/2612-29101/",
       "topics": [
         "aerodynamics-cfd"
       ],
@@ -296,7 +296,7 @@
     {
       "id": "2612.28995",
       "title": "Multi-Timescale Thermal Doyle-Fuller-Newman Model of LiFePO4 4680 Cells for Dynamic Loads from Milliseconds to Hours",
-      "url": "/papers/2612-28995/",
+      "url": "/research-forge-aerospace-site/papers/2612-28995/",
       "topics": [
         "aerodynamics-cfd"
       ],
@@ -307,7 +307,7 @@
     {
       "id": "2612.29351",
       "title": "EgoCraft: A Recipe for Turning Human Experience into Robot Skills",
-      "url": "/papers/2612-29351/",
+      "url": "/research-forge-aerospace-site/papers/2612-29351/",
       "topics": [
         "guidance-navigation-control",
         "hypersonics",
@@ -320,7 +320,7 @@
     {
       "id": "2612.29375",
       "title": "WAMology: What Matters in World Action Modeling",
-      "url": "/papers/2612-29375/",
+      "url": "/research-forge-aerospace-site/papers/2612-29375/",
       "topics": [
         "aerodynamics-cfd",
         "orbital-mechanics"
@@ -332,7 +332,7 @@
     {
       "id": "2612.29049",
       "title": "Control of Hybrid Heat Dynamics on Metric Graphs with Localized Stochastic Perturbations",
-      "url": "/papers/2612-29049/",
+      "url": "/research-forge-aerospace-site/papers/2612-29049/",
       "topics": [
         "aerodynamics-cfd",
         "guidance-navigation-control",
@@ -345,7 +345,7 @@
     {
       "id": "2612.29296",
       "title": "Executable contracts and version selection govern capability retention in artificial intelligence agents",
-      "url": "/papers/2612-29296/",
+      "url": "/research-forge-aerospace-site/papers/2612-29296/",
       "topics": [
         "guidance-navigation-control",
         "aerodynamics-cfd"
@@ -357,7 +357,7 @@
     {
       "id": "2612.29083",
       "title": "Transfer Learning of a Neural Ship Hydrodynamics Surrogate across Vessel Families",
-      "url": "/papers/2612-29083/",
+      "url": "/research-forge-aerospace-site/papers/2612-29083/",
       "topics": [
         "aerodynamics-cfd",
         "guidance-navigation-control",
@@ -370,7 +370,7 @@
     {
       "id": "2612.29023",
       "title": "Why physics-informed neural networks smear shocks: an analysis of the $L^2$ residual loss",
-      "url": "/papers/2612-29023/",
+      "url": "/research-forge-aerospace-site/papers/2612-29023/",
       "topics": [
         "ml-flight-dynamics",
         "aerodynamics-cfd",
@@ -383,7 +383,7 @@
     {
       "id": "2612.29272",
       "title": "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training",
-      "url": "/papers/2612-29272/",
+      "url": "/research-forge-aerospace-site/papers/2612-29272/",
       "topics": [
         "aerodynamics-cfd",
         "uav-autonomy",
@@ -396,7 +396,7 @@
     {
       "id": "2612.29335",
       "title": "Acoustic focusing of millimetre-scale particles at finite Reynolds number",
-      "url": "/papers/2612-29335/",
+      "url": "/research-forge-aerospace-site/papers/2612-29335/",
       "topics": [
         "aerodynamics-cfd",
         "aeroacoustics",
@@ -409,7 +409,7 @@
     {
       "id": "2612.29277",
       "title": "Maximizing Early Work on Identical Parallel Machines via the Configuration LP",
-      "url": "/papers/2612-29277/",
+      "url": "/research-forge-aerospace-site/papers/2612-29277/",
       "topics": [
         "hypersonics",
         "aerodynamics-cfd"
@@ -421,7 +421,7 @@
     {
       "id": "2612.29099",
       "title": "HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks",
-      "url": "/papers/2612-29099/",
+      "url": "/research-forge-aerospace-site/papers/2612-29099/",
       "topics": [
         "guidance-navigation-control",
         "aerodynamics-cfd"
@@ -433,7 +433,7 @@
     {
       "id": "2612.29261",
       "title": "Imitative Autonomous Play for Robotic World Model Data Collection",
-      "url": "/papers/2612-29261/",
+      "url": "/research-forge-aerospace-site/papers/2612-29261/",
       "topics": [
         "uav-autonomy"
       ],
@@ -444,7 +444,7 @@
     {
       "id": "2612.28994",
       "title": "Multiscale Metric Optimal Transport (MuMOT): scalable computation with certified cost accuracy for intrinsically low-dimensional distributions",
-      "url": "/papers/2612-28994/",
+      "url": "/research-forge-aerospace-site/papers/2612-28994/",
       "topics": [
         "guidance-navigation-control",
         "aerodynamics-cfd"
@@ -456,7 +456,7 @@
     {
       "id": "2612.29294",
       "title": "Efficient high-order ADER-TR finite-volume schemes for the multidimensional compressible Euler equations on multiple GPUs",
-      "url": "/papers/2612-29294/",
+      "url": "/research-forge-aerospace-site/papers/2612-29294/",
       "topics": [
         "aerodynamics-cfd",
         "guidance-navigation-control",
@@ -469,7 +469,7 @@
     {
       "id": "2612.29411",
       "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
-      "url": "/papers/2612-29411/",
+      "url": "/research-forge-aerospace-site/papers/2612-29411/",
       "topics": [
         "guidance-navigation-control"
       ],
@@ -480,7 +480,7 @@
     {
       "id": "2612.29267",
       "title": "MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models",
-      "url": "/papers/2612-29267/",
+      "url": "/research-forge-aerospace-site/papers/2612-29267/",
       "topics": [
         "uav-autonomy",
         "aerodynamics-cfd",
@@ -494,7 +494,7 @@
     {
       "id": "2612.29191",
       "title": "DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network",
-      "url": "/papers/2612-29191/",
+      "url": "/research-forge-aerospace-site/papers/2612-29191/",
       "topics": [
         "guidance-navigation-control"
       ],
@@ -505,7 +505,7 @@
     {
       "id": "2612.29310",
       "title": "Optimal Transport, Signaling Structure and Global Bounds for Witsenhausen's Counterexample",
-      "url": "/papers/2612-29310/",
+      "url": "/research-forge-aerospace-site/papers/2612-29310/",
       "topics": [
         "guidance-navigation-control",
         "orbital-mechanics",
@@ -519,7 +519,7 @@
     {
       "id": "2612.29206",
       "title": "Tail2Drive: A Collaborative Benchmark for Long-Tail Driving",
-      "url": "/papers/2612-29206/",
+      "url": "/research-forge-aerospace-site/papers/2612-29206/",
       "topics": [
         "aerodynamics-cfd"
       ],
@@ -530,7 +530,7 @@
     {
       "id": "2612.29109",
       "title": "Start-up vortex at the edge of an accelerating disc",
-      "url": "/papers/2612-29109/",
+      "url": "/research-forge-aerospace-site/papers/2612-29109/",
       "topics": [
         "aerodynamics-cfd",
         "guidance-navigation-control",
@@ -543,7 +543,7 @@
     {
       "id": "2612.29163",
       "title": "Quantum Interior Point Methods for Second-Order Cone Optimization Problems",
-      "url": "/papers/2612-29163/",
+      "url": "/research-forge-aerospace-site/papers/2612-29163/",
       "topics": [
         "orbital-mechanics"
       ],
@@ -554,7 +554,7 @@
     {
       "id": "2612.29158",
       "title": "Curvilinear search via constraint curvature",
-      "url": "/papers/2612-29158/",
+      "url": "/research-forge-aerospace-site/papers/2612-29158/",
       "topics": [
         "aerodynamics-cfd"
       ],
@@ -565,7 +565,7 @@
     {
       "id": "2612.29141",
       "title": "Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference",
-      "url": "/papers/2612-29141/",
+      "url": "/research-forge-aerospace-site/papers/2612-29141/",
       "topics": [
         "aerodynamics-cfd",
         "guidance-navigation-control"
@@ -577,7 +577,7 @@
     {
       "id": "2612.29441",
       "title": "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning",
-      "url": "/papers/2612-29441/",
+      "url": "/research-forge-aerospace-site/papers/2612-29441/",
       "topics": [
         "uav-autonomy",
         "aerodynamics-cfd",
@@ -590,7 +590,7 @@
     {
       "id": "2612.28982",
       "title": "Generalized Mean Reflected Mass for Subspace-Aware Robot Motion and Impact Evaluation",
-      "url": "/papers/2612-28982/",
+      "url": "/research-forge-aerospace-site/papers/2612-28982/",
       "topics": [
         "guidance-navigation-control",
         "aerodynamics-cfd"
@@ -602,7 +602,7 @@
     {
       "id": "2612.29036",
       "title": "Feedback-Controlled Step-Size Damping for Lower Confidence Bound Bayesian Optimization",
-      "url": "/papers/2612-29036/",
+      "url": "/research-forge-aerospace-site/papers/2612-29036/",
       "topics": [
         "guidance-navigation-control"
       ],
@@ -613,7 +613,7 @@
     {
       "id": "2501.17018",
       "title": "Six-Degree-of-Freedom Motion Emulation for Data-Driven Modeling of Underwater Vehicles",
-      "url": "/papers/2501-17018/",
+      "url": "/research-forge-aerospace-site/papers/2501-17018/",
       "topics": [
         "guidance-navigation-control",
         "aerodynamics-cfd"
@@ -625,7 +625,7 @@
     {
       "id": "2008.03215",
       "title": "Autonomous Six-Degree-of-Freedom Spacecraft Docking Maneuvers via Reinforcement Learning",
-      "url": "/papers/2008-03215/",
+      "url": "/research-forge-aerospace-site/papers/2008-03215/",
       "topics": [
         "guidance-navigation-control",
         "uav-autonomy",
@@ -639,7 +639,7 @@
     {
       "id": "2101.08160",
       "title": "Optimal Low-Thrust Orbit Transfers Made Easy: A Direct Approach",
-      "url": "/papers/2101-08160/",
+      "url": "/research-forge-aerospace-site/papers/2101-08160/",
       "topics": [
         "orbital-mechanics",
         "guidance-navigation-control",
@@ -653,7 +653,7 @@
     {
       "id": "1508.02243",
       "title": "An algebraic approach to the minimum-cost multi-impulse orbit transfer problem",
-      "url": "/papers/1508-02243/",
+      "url": "/research-forge-aerospace-site/papers/1508-02243/",
       "topics": [
         "aerodynamics-cfd",
         "orbital-mechanics",
@@ -668,78 +668,78 @@
     {
       "id": "aerodynamics-cfd",
       "name": "Aerodynamics & CFD",
-      "url": "/topics/aerodynamics-cfd/"
+      "url": "/research-forge-aerospace-site/topics/aerodynamics-cfd/"
     },
     {
       "id": "guidance-navigation-control",
       "name": "Guidance, Navigation & Control",
-      "url": "/topics/guidance-navigation-control/"
+      "url": "/research-forge-aerospace-site/topics/guidance-navigation-control/"
     },
     {
       "id": "orbital-mechanics",
       "name": "Orbital Mechanics",
-      "url": "/topics/orbital-mechanics/"
+      "url": "/research-forge-aerospace-site/topics/orbital-mechanics/"
     },
     {
       "id": "structures-composites",
       "name": "Structures & Composites",
-      "url": "/topics/structures-composites/"
+      "url": "/research-forge-aerospace-site/topics/structures-composites/"
     },
     {
       "id": "uav-autonomy",
       "name": "UAV & Autonomy",
-      "url": "/topics/uav-autonomy/"
+      "url": "/research-forge-aerospace-site/topics/uav-autonomy/"
     },
     {
       "id": "space-systems",
       "name": "Space Systems",
-      "url": "/topics/space-systems/"
+      "url": "/research-forge-aerospace-site/topics/space-systems/"
     },
     {
       "id": "hypersonics",
       "name": "Hypersonics",
-      "url": "/topics/hypersonics/"
+      "url": "/research-forge-aerospace-site/topics/hypersonics/"
     },
     {
       "id": "aeroacoustics",
       "name": "Aeroacoustics",
-      "url": "/topics/aeroacoustics/"
+      "url": "/research-forge-aerospace-site/topics/aeroacoustics/"
     },
     {
       "id": "ml-flight-dynamics",
       "name": "ML for Flight Dynamics",
-      "url": "/topics/ml-flight-dynamics/"
+      "url": "/research-forge-aerospace-site/topics/ml-flight-dynamics/"
     }
   ],
   "prototypes": [
     {
       "slug": "2612-29142",
       "title": "EMCoP: Efficient Multi-Task Cooperative Perception",
-      "url": "/prototypes/2612-29142/",
+      "url": "/research-forge-aerospace-site/prototypes/2612-29142/",
       "status": "not_attempted"
     },
     {
       "slug": "2612-28983",
       "title": "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction",
-      "url": "/prototypes/2612-28983/",
+      "url": "/research-forge-aerospace-site/prototypes/2612-28983/",
       "status": "not_attempted"
     },
     {
       "slug": "2612-29106",
       "title": "A Riemannian view on topology optimization",
-      "url": "/prototypes/2612-29106/",
+      "url": "/research-forge-aerospace-site/prototypes/2612-29106/",
       "status": "not_attempted"
     },
     {
       "slug": "2501-17018",
       "title": "Six-Degree-of-Freedom Motion Emulation for Data-Driven Modeling of Underwater Vehicles",
-      "url": "/prototypes/2501-17018/",
+      "url": "/research-forge-aerospace-site/prototypes/2501-17018/",
       "status": "not_attempted"
     },
     {
       "slug": "2101-08160",
       "title": "Optimal Low-Thrust Orbit Transfers Made Easy: A Direct Approach",
-      "url": "/prototypes/2101-08160/",
+      "url": "/research-forge-aerospace-site/prototypes/2101-08160/",
       "status": "not_attempted"
     }
   ]

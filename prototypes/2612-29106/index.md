@@ -1,6 +1,6 @@
 # Prototype: A Riemannian view on topology optimization
 
-- Paper: [paper page](/papers/2612-29106/index.md)
+- Paper: [paper page](/research-forge-aerospace-site/papers/2612-29106/index.md)
 - Template: `airfoil_surrogate`
 - Reproduction status: **not_attempted**
 - Difficulty: 3/5 · Application potential: 4/5

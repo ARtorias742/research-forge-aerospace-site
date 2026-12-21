@@ -38,5 +38,5 @@ The optimization of low-thrust, multi-revolution orbit transfer trajectories is 
 ## Prototype
 
 - Status: **not_attempted** · Template: `orbit_transfer`
-- [Prototype page](/prototypes/2101-08160/index.md)
-- [REPRODUCTION_REPORT.md](/prototypes/2101-08160/index.md#reproduction-report)
+- [Prototype page](/research-forge-aerospace-site/prototypes/2101-08160/index.md)
+- [REPRODUCTION_REPORT.md](/research-forge-aerospace-site/prototypes/2101-08160/index.md#reproduction-report)

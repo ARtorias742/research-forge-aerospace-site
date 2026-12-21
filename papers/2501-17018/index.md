@@ -38,5 +38,5 @@ This article presents a collaborative research effort aimed at developing a nove
 ## Prototype
 
 - Status: **not_attempted** · Template: `six_dof_flight_sim`
-- [Prototype page](/prototypes/2501-17018/index.md)
-- [REPRODUCTION_REPORT.md](/prototypes/2501-17018/index.md#reproduction-report)
+- [Prototype page](/research-forge-aerospace-site/prototypes/2501-17018/index.md)
+- [REPRODUCTION_REPORT.md](/research-forge-aerospace-site/prototypes/2501-17018/index.md#reproduction-report)

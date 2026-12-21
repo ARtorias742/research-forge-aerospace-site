@@ -1,6 +1,6 @@
 # Prototype: Optimal Low-Thrust Orbit Transfers Made Easy: A Direct Approach
 
-- Paper: [paper page](/papers/2101-08160/index.md)
+- Paper: [paper page](/research-forge-aerospace-site/papers/2101-08160/index.md)
 - Template: `orbit_transfer`
 - Reproduction status: **not_attempted**
 - Difficulty: 4/5 · Application potential: 4/5

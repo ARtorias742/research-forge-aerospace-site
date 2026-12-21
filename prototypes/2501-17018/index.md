@@ -1,6 +1,6 @@
 # Prototype: Six-Degree-of-Freedom Motion Emulation for Data-Driven Modeling of Underwater Vehicles
 
-- Paper: [paper page](/papers/2501-17018/index.md)
+- Paper: [paper page](/research-forge-aerospace-site/papers/2501-17018/index.md)
 - Template: `six_dof_flight_sim`
 - Reproduction status: **not_attempted**
 - Difficulty: 4/5 · Application potential: 4/5
