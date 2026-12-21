@@ -62,6 +62,136 @@ See `REPRODUCTION_REPORT.md`. Verdicts are generated only from measured artifact
 and pre-declared tolerances; out-of-scope paper claims are marked NOT ATTEMPTED.
 
 
+## Implementation — `src/method.py`
+
+```python
+"""Linear Kalman filter for 2-D constant-velocity navigation.
+Educational simulation only — NOT FLIGHT-CERTIFIED.
+"""
+from __future__ import annotations
+import numpy as np
+
+
+def transition(dt):
+    return np.array([[1, 0, dt, 0], [0, 1, 0, dt], [0, 0, 1, 0], [0, 0, 0, 1]], dtype=float)
+
+
+def predict(x, P, F, Q):
+    return F @ x, F @ P @ F.T + Q
+
+
+def update(x, P, z, H, R):
+    y = z - H @ x
+    S = H @ P @ H.T + R
+    K = P @ H.T @ np.linalg.inv(S)
+    x_new = x + K @ y
+    I = np.eye(P.shape[0])
+    P_new = (I - K @ H) @ P @ (I - K @ H).T + K @ R @ K.T  # Joseph form
+    return x_new, P_new, K
+
+
+def run_filter(measurements, dt=0.5, q=0.05, r=1.0):
+    n = 4
+    x = np.zeros(n)
+    x[0:2] = measurements[0]
+    P = np.eye(n) * 10.0
+    F = transition(dt)
+    Q = np.eye(n) * q
+    H = np.array([[1.0, 0, 0, 0], [0, 1.0, 0, 0]])
+    R = np.eye(2) * r
+    est = []
+    cov_trace = []
+    for z in measurements:
+        x, P = predict(x, P, F, Q)
+        x, P, _ = update(x, P, z, H, R)
+        est.append(x.copy())
+        cov_trace.append(float(np.trace(P)))
+    return np.array(est), cov_trace
+
+
+def synthetic_track(n=60, dt=0.5, r=1.0, seed=0):
+    rng = np.random.default_rng(seed)
+    t = np.arange(n) * dt
+    truth = np.column_stack([10 + 2*t, 5 + 1.5*t])
+    meas = truth + rng.normal(0, r, size=truth.shape)
+    return truth, meas
+
+```
+
+## Verification tests — `tests/test_method.py`
+
+```python
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import method
+
+
+def test_covariance_trace_decreases():
+    """Filter covariance trace decreases from its initial value as measurements arrive"""
+    _truth, meas = method.synthetic_track()
+    _est, tr = method.run_filter(meas)
+    assert tr[-1] < tr[0] * 0.2
+    assert all(t > 0 for t in tr)
+
+
+def test_position_rmse_below_measurement_noise():
+    """Filtered position RMSE is lower than raw measurement noise std"""
+    truth, meas = method.synthetic_track(n=120, r=1.0, seed=1)
+    est, _ = method.run_filter(meas)
+    raw_rmse = float(np.sqrt(np.mean((meas - truth) ** 2)))
+    filt_rmse = float(np.sqrt(np.mean((est[:, :2] - truth) ** 2)))
+    assert filt_rmse < raw_rmse
+
+
+def test_exact_measurements_reproduce_constant_velocity():
+    """Noise-free linear motion is tracked exactly in the limit"""
+    truth, _ = method.synthetic_track(r=0.0)
+    est, _ = method.run_filter(truth, r=1e-9)
+    assert np.allclose(est[-1, :2], truth[-1], atol=1e-2)
+    assert abs(est[-1, 2] - 2.0) < 0.05 and abs(est[-1, 3] - 1.5) < 0.05
+
+
+def test_joseph_covariance_is_symmetric_psd():
+    """Updated covariance remains symmetric positive semidefinite"""
+    x = np.zeros(4); P = np.eye(4); H = np.array([[1.0, 0, 0, 0], [0, 1.0, 0, 0]])
+    z = np.array([1.0, 2.0]); R = np.eye(2)
+    _xn, Pn, _K = method.update(x, P, z, H, R)
+    assert np.allclose(Pn, Pn.T)
+    assert np.min(np.linalg.eigvalsh(Pn)) > -1e-9
+
+```
+
+## Benchmark — `benchmark.py`
+
+```python
+import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, "src")
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--seeds", type=int, default=5); ap.add_argument("--out", default="results/measurements.json")
+    a = ap.parse_args()
+    truth, meas = method.synthetic_track(seed=0)
+    est, tr = method.run_filter(meas)
+    rmse = float(np.sqrt(np.mean((est[:, :2] - truth) ** 2)))
+    raw = float(np.sqrt(np.mean((meas - truth) ** 2)))
+    out = {"deterministic": True, "seeds": list(range(a.seeds)),
+           "measurements": {
+               "position_rmse_m": {"mean": rmse, "std": 0.0, "n": 1, "deterministic": True, "aliases": ["position rmse", "rmse"], "evidence": "results/measurements.json"},
+               "raw_measurement_rmse_m": {"mean": raw, "std": 0.0, "n": 1, "deterministic": True, "aliases": [], "evidence": "results/measurements.json"},
+               "final_covariance_trace": {"mean": tr[-1], "std": 0.0, "n": 1, "deterministic": True, "aliases": [], "evidence": "results/measurements.json"}},
+           "properties": [{"name": "filter_beats_raw_measurements", "passed": rmse < raw}]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == "__main__":
+    main()
+
+```
+
 ## Reproduction Report
 
 # Reproduction Report: Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction

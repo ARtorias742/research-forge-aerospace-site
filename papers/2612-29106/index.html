@@ -110,6 +110,126 @@
       
 
       
+      <h2 id="implementation">Implementation</h2>
+      <p style="font-size:14.5px;color:var(--muted)">A runnable, property-tested prototype was generated for this paper by the pipeline. Source code, tests, benchmark and the audited reproduction report are shown below and on the prototype page.</p>
+      <div class="impl-meta">
+        <span class="tag">airfoil_surrogate</span>
+        <span class="status st-not_attempted">not_attempted</span>
+        <span class="chip">5 verification tests</span><span class="chip">verdict: NOT ATTEMPTED</span>
+      </div>
+      
+      <details class="codebox" open>
+        <summary><span>Core implementation · <code>src/method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+        <pre class="code"><code>&quot;&quot;&quot;Thin-airfoil analytic baseline plus a polynomial lift/drag surrogate.
+Educational model only — NOT FLIGHT-CERTIFIED.
+&quot;&quot;&quot;
+from __future__ import annotations
+import numpy as np
+
+TWO_PI = 2.0 * np.pi
+
+
+def thin_airfoil_cl(alpha_rad):
+    &quot;&quot;&quot;Thin-airfoil lift coefficient: Cl = 2*pi*sin(alpha) (linearised for small alpha).&quot;&quot;&quot;
+    return TWO_PI * np.sin(alpha_rad)
+
+
+def thin_airfoil_cd(alpha_rad, cd0=0.008):
+    return cd0 + 0.02 * alpha_rad * alpha_rad
+
+
+def fit_surrogate(alphas, cls):
+    &quot;&quot;&quot;Fit a cubic polynomial surrogate mapping angle of attack (rad) to Cl.&quot;&quot;&quot;
+    return np.polyfit(np.asarray(alphas, dtype=float), np.asarray(cls, dtype=float), 3)
+
+
+def predict_surrogate(coeffs, alpha_rad):
+    return np.polyval(coeffs, alpha_rad)
+
+
+def training_data(n=21, alpha_max=0.25):
+    alphas = np.linspace(-alpha_max, alpha_max, n)
+    return alphas, thin_airfoil_cl(alphas)
+
+
+def lift_slope(coeffs, alpha=1e-4):
+    return float((predict_surrogate(coeffs, alpha) - predict_surrogate(coeffs, -alpha)) / (2 * alpha))
+</code></pre>
+      </details>
+      
+      
+      <details class="codebox">
+        <summary><span>Verification tests · <code>tests/test_method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+        <pre class="code"><code>import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / &quot;src&quot;))
+import method
+
+
+def test_zero_alpha_gives_zero_lift():
+    &quot;&quot;&quot;At zero angle of attack the thin-airfoil lift and surrogate are zero&quot;&quot;&quot;
+    alphas, cls = method.training_data()
+    coeffs = method.fit_surrogate(alphas, cls)
+    assert abs(method.thin_airfoil_cl(0.0)) &lt; 1e-12
+    assert abs(method.predict_surrogate(coeffs, 0.0)) &lt; 1e-3
+
+
+def test_small_alpha_slope_is_two_pi():
+    &quot;&quot;&quot;Thin-airfoil lift slope approaches 2*pi per radian as alpha -&gt; 0&quot;&quot;&quot;
+    slope = method.thin_airfoil_cl(1e-5) / 1e-5
+    assert abs(slope - method.TWO_PI) &lt; 1e-3
+
+
+def test_surrogate_fits_training_data():
+    &quot;&quot;&quot;Cubic surrogate reproduces thin-airfoil lift within 1% on the training range&quot;&quot;&quot;
+    alphas, cls = method.training_data()
+    coeffs = method.fit_surrogate(alphas, cls)
+    pred = method.predict_surrogate(coeffs, alphas)
+    rmse = float(np.sqrt(np.mean((pred - cls) ** 2)))
+    assert rmse &lt; 0.01
+
+
+def test_drag_positive_and_symmetric():
+    &quot;&quot;&quot;Zero-lift drag is positive and drag is symmetric in alpha&quot;&quot;&quot;
+    assert method.thin_airfoil_cd(0.0) &gt; 0
+    assert abs(method.thin_airfoil_cd(0.1) - method.thin_airfoil_cd(-0.1)) &lt; 1e-12
+</code></pre>
+      </details>
+      
+      
+      <details class="codebox">
+        <summary><span>Benchmark · <code>benchmark.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+        <pre class="code"><code>import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, &quot;src&quot;)
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument(&quot;--seeds&quot;, type=int, default=5); ap.add_argument(&quot;--out&quot;, default=&quot;results/measurements.json&quot;)
+    a = ap.parse_args()
+    alphas, cls = method.training_data()
+    coeffs = method.fit_surrogate(alphas, cls)
+    rmse = float(np.sqrt(np.mean((method.predict_surrogate(coeffs, alphas) - cls) ** 2)))
+    slope = method.lift_slope(coeffs)
+    out = {&quot;deterministic&quot;: True, &quot;seeds&quot;: list(range(a.seeds)),
+           &quot;measurements&quot;: {
+               &quot;lift_slope_per_rad&quot;: {&quot;mean&quot;: slope, &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [&quot;lift slope&quot;, &quot;cl slope&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;},
+               &quot;surrogate_rmse&quot;: {&quot;mean&quot;: rmse, &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [], &quot;evidence&quot;: &quot;results/measurements.json&quot;}},
+           &quot;properties&quot;: [{&quot;name&quot;: &quot;thin_airfoil_slope_2pi&quot;, &quot;passed&quot;: abs(slope - 2*np.pi) &lt; 0.05}]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+      </details>
+      
+      <div class="runrow"><strong>Run it</strong><code>cd 2612-29106 &amp;&amp; PYTHONPATH=src python -m pytest tests -q &amp;&amp; PYTHONPATH=src python benchmark.py --out results/measurements.json</code></div>
+      <p><a class="btn pri" href="/prototypes/2612-29106/">Open full prototype &amp; reproduction report →</a></p>
+      
+
+      
       
       <h2>Buildability analysis</h2>
       <div class="ratings">

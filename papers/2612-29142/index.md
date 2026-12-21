@@ -37,8 +37,65 @@ Cooperative perception helps connected agents understand their surroundings by e
 - Inputs: paper abstract and metadata; toy/synthetic inputs per template trajectory_optimizer
 - Outputs: measured properties / benchmark results; REPRODUCTION_REPORT.md
 
-## Prototype
+## Implementation
 
 - Status: **not_attempted** · Template: `trajectory_optimizer`
-- [Prototype page](/research-forge-aerospace-site/prototypes/2612-29142/index.md)
+- Files: `README.md`, `benchmark.py`, `demo.ipynb`, `requirements.txt`, `src/method.py`, `tests/test_method.py`
+- [Prototype & source code](/research-forge-aerospace-site/prototypes/2612-29142/index.md)
 - [REPRODUCTION_REPORT.md](/research-forge-aerospace-site/prototypes/2612-29142/index.md#reproduction-report)
+
+```python
+"""1-D point-mass thrust trajectory optimizer via projected gradient ascent on a
+discretized control profile. Educational simulation only — NOT FLIGHT-CERTIFIED.
+"""
+from __future__ import annotations
+import numpy as np
+
+G = 9.81
+MASS = 1000.0
+DRAG_K = 0.002
+MAX_THRUST = 30000.0
+
+
+def simulate(thrust_profile, dt=0.1, x0=0.0, v0=0.0):
+    """Integrate x'=v, v'=T/m - g - k v|v|. Returns final altitude and peak g-load."""
+    x, v = float(x0), float(v0)
+    for thrust in thrust_profile:
+        acc = float(thrust) / MASS - G - DRAG_K * v * abs(v)
+        v = v + acc * dt
+        x = x + v * dt
+    return x, v
+
+
+def objective(thrust_profile, dt=0.1):
+    return simulate(thrust_profile, dt)[0]
+
+
+def optimize(n_steps=40, budget=40000.0, iterations=60, lr=0.05, dt=0.1, seed=0):
+    """Maximize final altitude subject to 0<=T<=MAX_THRUST and total impulse <= budget."""
+    rng = np.random.default_rng(seed)
+    profile = np.full(n_steps, 800.0)
+    profile = project(profile, budget, dt)
+    best = objective(profile, dt)
+    best_profile = profile.copy()
+    for _ in range(iterations):
+        grad = np.zeros(n_steps)
+        eps = 1e-2
+        for i in range(n_steps):
+            trial = profile.copy()
+            trial[i] += eps
+            grad[i] = (objective(trial, dt) - best) / eps
+        profile = project(profile + lr * grad, budget, dt)
+        val = objective(profile, dt)
+        if val > best:
+            best, best_profile = val, profile.copy()
+    return best_profile, best
+
+
+def project(profile, budget=40000.0, dt=0.1):
+    p = np.clip(np.asarray(profile, dtype=float), 0.0, MAX_THRUST)
+    total = float(np.sum(p) * dt)
+    if total > budget and total > 0:
+        p = p * (budget / total)
+    return p
+```

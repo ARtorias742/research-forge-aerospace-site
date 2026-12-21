@@ -42,8 +42,62 @@ Scaling embodied intelligence requires extensive interaction with the physical w
 - Inputs: paper abstract and metadata; toy/synthetic inputs per template kalman_navigation
 - Outputs: measured properties / benchmark results; REPRODUCTION_REPORT.md
 
-## Prototype
+## Implementation
 
 - Status: **not_attempted** · Template: `kalman_navigation`
-- [Prototype page](/research-forge-aerospace-site/prototypes/2612-28983/index.md)
+- Files: `README.md`, `benchmark.py`, `demo.ipynb`, `requirements.txt`, `src/method.py`, `tests/test_method.py`
+- [Prototype & source code](/research-forge-aerospace-site/prototypes/2612-28983/index.md)
 - [REPRODUCTION_REPORT.md](/research-forge-aerospace-site/prototypes/2612-28983/index.md#reproduction-report)
+
+```python
+"""Linear Kalman filter for 2-D constant-velocity navigation.
+Educational simulation only — NOT FLIGHT-CERTIFIED.
+"""
+from __future__ import annotations
+import numpy as np
+
+
+def transition(dt):
+    return np.array([[1, 0, dt, 0], [0, 1, 0, dt], [0, 0, 1, 0], [0, 0, 0, 1]], dtype=float)
+
+
+def predict(x, P, F, Q):
+    return F @ x, F @ P @ F.T + Q
+
+
+def update(x, P, z, H, R):
+    y = z - H @ x
+    S = H @ P @ H.T + R
+    K = P @ H.T @ np.linalg.inv(S)
+    x_new = x + K @ y
+    I = np.eye(P.shape[0])
+    P_new = (I - K @ H) @ P @ (I - K @ H).T + K @ R @ K.T  # Joseph form
+    return x_new, P_new, K
+
+
+def run_filter(measurements, dt=0.5, q=0.05, r=1.0):
+    n = 4
+    x = np.zeros(n)
+    x[0:2] = measurements[0]
+    P = np.eye(n) * 10.0
+    F = transition(dt)
+    Q = np.eye(n) * q
+    H = np.array([[1.0, 0, 0, 0], [0, 1.0, 0, 0]])
+    R = np.eye(2) * r
+    est = []
+    cov_trace = []
+    for z in measurements:
+        x, P = predict(x, P, F, Q)
+        x, P, _ = update(x, P, z, H, R)
+        est.append(x.copy())
+        cov_trace.append(float(np.trace(P)))
+    return np.array(est), cov_trace
+
+
+def synthetic_track(n=60, dt=0.5, r=1.0, seed=0):
+    rng = np.random.default_rng(seed)
+    t = np.arange(n) * dt
+    truth = np.column_stack([10 + 2*t, 5 + 1.5*t])
+    meas = truth + rng.normal(0, r, size=truth.shape)
+    return truth, meas
+```

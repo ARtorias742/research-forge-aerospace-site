@@ -62,6 +62,114 @@ See `REPRODUCTION_REPORT.md`. Verdicts are generated only from measured artifact
 and pre-declared tolerances; out-of-scope paper claims are marked NOT ATTEMPTED.
 
 
+## Implementation — `src/method.py`
+
+```python
+"""Thin-airfoil analytic baseline plus a polynomial lift/drag surrogate.
+Educational model only — NOT FLIGHT-CERTIFIED.
+"""
+from __future__ import annotations
+import numpy as np
+
+TWO_PI = 2.0 * np.pi
+
+
+def thin_airfoil_cl(alpha_rad):
+    """Thin-airfoil lift coefficient: Cl = 2*pi*sin(alpha) (linearised for small alpha)."""
+    return TWO_PI * np.sin(alpha_rad)
+
+
+def thin_airfoil_cd(alpha_rad, cd0=0.008):
+    return cd0 + 0.02 * alpha_rad * alpha_rad
+
+
+def fit_surrogate(alphas, cls):
+    """Fit a cubic polynomial surrogate mapping angle of attack (rad) to Cl."""
+    return np.polyfit(np.asarray(alphas, dtype=float), np.asarray(cls, dtype=float), 3)
+
+
+def predict_surrogate(coeffs, alpha_rad):
+    return np.polyval(coeffs, alpha_rad)
+
+
+def training_data(n=21, alpha_max=0.25):
+    alphas = np.linspace(-alpha_max, alpha_max, n)
+    return alphas, thin_airfoil_cl(alphas)
+
+
+def lift_slope(coeffs, alpha=1e-4):
+    return float((predict_surrogate(coeffs, alpha) - predict_surrogate(coeffs, -alpha)) / (2 * alpha))
+
+```
+
+## Verification tests — `tests/test_method.py`
+
+```python
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import method
+
+
+def test_zero_alpha_gives_zero_lift():
+    """At zero angle of attack the thin-airfoil lift and surrogate are zero"""
+    alphas, cls = method.training_data()
+    coeffs = method.fit_surrogate(alphas, cls)
+    assert abs(method.thin_airfoil_cl(0.0)) < 1e-12
+    assert abs(method.predict_surrogate(coeffs, 0.0)) < 1e-3
+
+
+def test_small_alpha_slope_is_two_pi():
+    """Thin-airfoil lift slope approaches 2*pi per radian as alpha -> 0"""
+    slope = method.thin_airfoil_cl(1e-5) / 1e-5
+    assert abs(slope - method.TWO_PI) < 1e-3
+
+
+def test_surrogate_fits_training_data():
+    """Cubic surrogate reproduces thin-airfoil lift within 1% on the training range"""
+    alphas, cls = method.training_data()
+    coeffs = method.fit_surrogate(alphas, cls)
+    pred = method.predict_surrogate(coeffs, alphas)
+    rmse = float(np.sqrt(np.mean((pred - cls) ** 2)))
+    assert rmse < 0.01
+
+
+def test_drag_positive_and_symmetric():
+    """Zero-lift drag is positive and drag is symmetric in alpha"""
+    assert method.thin_airfoil_cd(0.0) > 0
+    assert abs(method.thin_airfoil_cd(0.1) - method.thin_airfoil_cd(-0.1)) < 1e-12
+
+```
+
+## Benchmark — `benchmark.py`
+
+```python
+import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, "src")
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--seeds", type=int, default=5); ap.add_argument("--out", default="results/measurements.json")
+    a = ap.parse_args()
+    alphas, cls = method.training_data()
+    coeffs = method.fit_surrogate(alphas, cls)
+    rmse = float(np.sqrt(np.mean((method.predict_surrogate(coeffs, alphas) - cls) ** 2)))
+    slope = method.lift_slope(coeffs)
+    out = {"deterministic": True, "seeds": list(range(a.seeds)),
+           "measurements": {
+               "lift_slope_per_rad": {"mean": slope, "std": 0.0, "n": 1, "deterministic": True, "aliases": ["lift slope", "cl slope"], "evidence": "results/measurements.json"},
+               "surrogate_rmse": {"mean": rmse, "std": 0.0, "n": 1, "deterministic": True, "aliases": [], "evidence": "results/measurements.json"}},
+           "properties": [{"name": "thin_airfoil_slope_2pi", "passed": abs(slope - 2*np.pi) < 0.05}]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == "__main__":
+    main()
+
+```
+
 ## Reproduction Report
 
 # Reproduction Report: A Riemannian view on topology optimization

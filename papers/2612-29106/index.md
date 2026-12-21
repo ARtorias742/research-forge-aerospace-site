@@ -41,8 +41,46 @@ Level set methods based on the topological derivative, density methods such as m
 - Inputs: paper abstract and metadata; toy/synthetic inputs per template airfoil_surrogate
 - Outputs: measured properties / benchmark results; REPRODUCTION_REPORT.md
 
-## Prototype
+## Implementation
 
 - Status: **not_attempted** · Template: `airfoil_surrogate`
-- [Prototype page](/research-forge-aerospace-site/prototypes/2612-29106/index.md)
+- Files: `README.md`, `benchmark.py`, `demo.ipynb`, `requirements.txt`, `src/method.py`, `tests/test_method.py`
+- [Prototype & source code](/research-forge-aerospace-site/prototypes/2612-29106/index.md)
 - [REPRODUCTION_REPORT.md](/research-forge-aerospace-site/prototypes/2612-29106/index.md#reproduction-report)
+
+```python
+"""Thin-airfoil analytic baseline plus a polynomial lift/drag surrogate.
+Educational model only — NOT FLIGHT-CERTIFIED.
+"""
+from __future__ import annotations
+import numpy as np
+
+TWO_PI = 2.0 * np.pi
+
+
+def thin_airfoil_cl(alpha_rad):
+    """Thin-airfoil lift coefficient: Cl = 2*pi*sin(alpha) (linearised for small alpha)."""
+    return TWO_PI * np.sin(alpha_rad)
+
+
+def thin_airfoil_cd(alpha_rad, cd0=0.008):
+    return cd0 + 0.02 * alpha_rad * alpha_rad
+
+
+def fit_surrogate(alphas, cls):
+    """Fit a cubic polynomial surrogate mapping angle of attack (rad) to Cl."""
+    return np.polyfit(np.asarray(alphas, dtype=float), np.asarray(cls, dtype=float), 3)
+
+
+def predict_surrogate(coeffs, alpha_rad):
+    return np.polyval(coeffs, alpha_rad)
+
+
+def training_data(n=21, alpha_max=0.25):
+    alphas = np.linspace(-alpha_max, alpha_max, n)
+    return alphas, thin_airfoil_cl(alphas)
+
+
+def lift_slope(coeffs, alpha=1e-4):
+    return float((predict_surrogate(coeffs, alpha) - predict_surrogate(coeffs, -alpha)) / (2 * alpha))
+```

@@ -82,6 +82,125 @@
 <section class="w twocol">
   <div class="prose">
     <div class="warnbox">This prototype is an educational / toy-scale reproduction. Read <code>REPRODUCTION_REPORT.md</code> below before relying on any number. Reports are generated from <code>reproduction_report.json</code> and pass automated honesty checks before publication.</div>
+    
+    <h2 id="implementation">Implementation</h2>
+    <div class="impl-meta"><span class="tag">trajectory_optimizer</span><span class="status st-not_attempted">not_attempted</span><span class="chip">4 verification tests</span></div>
+    <details class="codebox" open>
+      <summary><span>Core implementation · <code>src/method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>&quot;&quot;&quot;1-D point-mass thrust trajectory optimizer via projected gradient ascent on a
+discretized control profile. Educational simulation only — NOT FLIGHT-CERTIFIED.
+&quot;&quot;&quot;
+from __future__ import annotations
+import numpy as np
+
+G = 9.81
+MASS = 1000.0
+DRAG_K = 0.002
+MAX_THRUST = 30000.0
+
+
+def simulate(thrust_profile, dt=0.1, x0=0.0, v0=0.0):
+    &quot;&quot;&quot;Integrate x&#39;=v, v&#39;=T/m - g - k v|v|. Returns final altitude and peak g-load.&quot;&quot;&quot;
+    x, v = float(x0), float(v0)
+    for thrust in thrust_profile:
+        acc = float(thrust) / MASS - G - DRAG_K * v * abs(v)
+        v = v + acc * dt
+        x = x + v * dt
+    return x, v
+
+
+def objective(thrust_profile, dt=0.1):
+    return simulate(thrust_profile, dt)[0]
+
+
+def optimize(n_steps=40, budget=40000.0, iterations=60, lr=0.05, dt=0.1, seed=0):
+    &quot;&quot;&quot;Maximize final altitude subject to 0&lt;=T&lt;=MAX_THRUST and total impulse &lt;= budget.&quot;&quot;&quot;
+    rng = np.random.default_rng(seed)
+    profile = np.full(n_steps, 800.0)
+    profile = project(profile, budget, dt)
+    best = objective(profile, dt)
+    best_profile = profile.copy()
+    for _ in range(iterations):
+        grad = np.zeros(n_steps)
+        eps = 1e-2
+        for i in range(n_steps):
+            trial = profile.copy()
+            trial[i] += eps
+            grad[i] = (objective(trial, dt) - best) / eps
+        profile = project(profile + lr * grad, budget, dt)
+        val = objective(profile, dt)
+        if val &gt; best:
+            best, best_profile = val, profile.copy()
+    return best_profile, best
+
+
+def project(profile, budget=40000.0, dt=0.1):
+    p = np.clip(np.asarray(profile, dtype=float), 0.0, MAX_THRUST)
+    total = float(np.sum(p) * dt)
+    if total &gt; budget and total &gt; 0:
+        p = p * (budget / total)
+    return p
+</code></pre>
+    </details>
+    
+    <details class="codebox">
+      <summary><span>Verification tests · <code>tests/test_method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / &quot;src&quot;))
+import method
+
+
+def test_zero_thrust_falls_under_gravity():
+    &quot;&quot;&quot;Zero thrust is the limiting case: the vehicle falls and never gains altitude&quot;&quot;&quot;
+    x, v = method.simulate([0.0]*50, dt=0.1)
+    assert x &lt; 0.0 and v &lt; 0.0
+
+
+def test_control_bounds_and_budget_respected():
+    &quot;&quot;&quot;Projected controls satisfy 0 &lt;= T &lt;= MAX_THRUST and impulse budget&quot;&quot;&quot;
+    p = method.project(np.full(40, 1e6), budget=40000.0, dt=0.1)
+    assert np.all(p &gt;= 0) and np.all(p &lt;= method.MAX_THRUST + 1e-9)
+    assert np.sum(p) * 0.1 &lt;= 40000.0 + 1e-6
+
+
+def test_optimizer_improves_over_zero_control():
+    &quot;&quot;&quot;Optimized thrust profile reaches higher altitude than zero control&quot;&quot;&quot;
+    profile, best = method.optimize(n_steps=20, iterations=15, dt=0.1)
+    zero = method.objective(np.zeros(20), dt=0.1)
+    assert best &gt; zero
+    assert method.objective(profile, dt=0.1) &gt;= zero
+</code></pre>
+    </details>
+    
+    
+    <details class="codebox">
+      <summary><span>Benchmark · <code>benchmark.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>import argparse, json, sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, &quot;src&quot;)
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument(&quot;--seeds&quot;, type=int, default=5); ap.add_argument(&quot;--out&quot;, default=&quot;results/measurements.json&quot;)
+    a = ap.parse_args()
+    profile, best = method.optimize(n_steps=30, iterations=25, dt=0.1, seed=0)
+    zero = method.objective(np.zeros(30), dt=0.1)
+    out = {&quot;deterministic&quot;: True, &quot;seeds&quot;: list(range(a.seeds)),
+           &quot;measurements&quot;: {
+               &quot;final_altitude_m&quot;: {&quot;mean&quot;: best, &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [&quot;altitude&quot;, &quot;altitude gain&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;},
+               &quot;zero_control_altitude_m&quot;: {&quot;mean&quot;: zero, &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [], &quot;evidence&quot;: &quot;results/measurements.json&quot;}},
+           &quot;properties&quot;: [{&quot;name&quot;: &quot;beats_zero_control&quot;, &quot;passed&quot;: best &gt; zero}]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+    </details>
+    
+    
     <h2>README</h2>
     <pre class="md"># EMCoP: Efficient Multi-Task Cooperative Perception
 

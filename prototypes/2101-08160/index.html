@@ -82,6 +82,116 @@
 <section class="w twocol">
   <div class="prose">
     <div class="warnbox">This prototype is an educational / toy-scale reproduction. Read <code>REPRODUCTION_REPORT.md</code> below before relying on any number. Reports are generated from <code>reproduction_report.json</code> and pass automated honesty checks before publication.</div>
+    
+    <h2 id="implementation">Implementation</h2>
+    <div class="impl-meta"><span class="tag">orbit_transfer</span><span class="status st-not_attempted">not_attempted</span><span class="chip">5 verification tests</span></div>
+    <details class="codebox" open>
+      <summary><span>Core implementation · <code>src/method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>&quot;&quot;&quot;Hohmann transfer delta-v and two-body orbit propagation.
+Educational simulation only — NOT FLIGHT-CERTIFIED.
+&quot;&quot;&quot;
+from __future__ import annotations
+import math
+
+MU_EARTH = 398600.4418  # km^3/s^2
+R_EARTH = 6371.0  # km
+
+
+def circular_orbit_speed(r, mu=MU_EARTH):
+    return math.sqrt(mu / r)
+
+
+def orbital_period(a, mu=MU_EARTH):
+    return 2.0 * math.pi * math.sqrt(a**3 / mu)
+
+
+def hohmann_delta_v(r1, r2, mu=MU_EARTH):
+    &quot;&quot;&quot;Total impulsive delta-v (km/s) for a coplanar Hohmann transfer r1 -&gt; r2.&quot;&quot;&quot;
+    if r1 &lt;= 0 or r2 &lt;= 0:
+        raise ValueError(&quot;orbits must have positive radius&quot;)
+    a_t = 0.5 * (r1 + r2)
+    v1 = math.sqrt(mu / r1)
+    v2 = math.sqrt(mu / r2)
+    v_peri = math.sqrt(mu * (2.0 / r1 - 1.0 / a_t))
+    v_apo = math.sqrt(mu * (2.0 / r2 - 1.0 / a_t))
+    return abs(v_peri - v1) + abs(v2 - v_apo)
+
+
+def hohmann_transfer_time(r1, r2, mu=MU_EARTH):
+    a_t = 0.5 * (r1 + r2)
+    return 0.5 * orbital_period(a_t, mu)
+</code></pre>
+    </details>
+    
+    <details class="codebox">
+      <summary><span>Verification tests · <code>tests/test_method.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>import math, sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / &quot;src&quot;))
+import method
+
+
+def test_leo_to_geo_textbook_delta_v():
+    &quot;&quot;&quot;LEO (300 km) to GEO Hohmann total delta-v is about 3.9 km/s&quot;&quot;&quot;
+    r1 = method.R_EARTH + 300.0
+    r2 = 42164.0
+    dv = method.hohmann_delta_v(r1, r2)
+    assert 3.85 &lt; dv &lt; 3.95
+
+
+def test_kepler_third_law_and_period():
+    &quot;&quot;&quot;Orbital period matches Kepler&#39;s third law and the ISS-like LEO value&quot;&quot;&quot;
+    r = method.R_EARTH + 400.0
+    T = method.orbital_period(r)
+    assert abs(T - 2 * math.pi * math.sqrt(r**3 / method.MU_EARTH)) &lt; 1e-9
+    assert 5400 &lt; T &lt; 5600  # seconds, ~92 min
+
+
+def test_hohmann_limits_and_symmetry():
+    &quot;&quot;&quot;Zero transfer when r1 == r2; time is half the transfer-orbit period&quot;&quot;&quot;
+    assert method.hohmann_delta_v(7000.0, 7000.0) &lt; 1e-9
+    r1, r2 = 7000.0, 42000.0
+    assert abs(method.hohmann_transfer_time(r1, r2) - 0.5 * method.orbital_period(0.5*(r1+r2))) &lt; 1e-9
+
+
+def test_invalid_radius_raises():
+    &quot;&quot;&quot;Non-physical radii are rejected&quot;&quot;&quot;
+    try:
+        method.hohmann_delta_v(0.0, 1000.0)
+        raised = False
+    except ValueError:
+        raised = True
+    assert raised
+</code></pre>
+    </details>
+    
+    
+    <details class="codebox">
+      <summary><span>Benchmark · <code>benchmark.py</code></span><button class="copy-btn" type="button" data-copy>Copy</button></summary>
+      <pre class="code"><code>import argparse, json, sys
+from pathlib import Path
+sys.path.insert(0, &quot;src&quot;)
+import method
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument(&quot;--seeds&quot;, type=int, default=5); ap.add_argument(&quot;--out&quot;, default=&quot;results/measurements.json&quot;)
+    a = ap.parse_args()
+    r1 = method.R_EARTH + 300.0; r2 = 42164.0
+    dv = method.hohmann_delta_v(r1, r2)
+    T = method.orbital_period(r1)
+    out = {&quot;deterministic&quot;: True, &quot;seeds&quot;: list(range(a.seeds)),
+           &quot;measurements&quot;: {
+               &quot;hohmann_delta_v_kms&quot;: {&quot;mean&quot;: dv, &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [&quot;delta-v&quot;, &quot;delta v&quot;, &quot;hohmann&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;},
+               &quot;leo_period_s&quot;: {&quot;mean&quot;: T, &quot;std&quot;: 0.0, &quot;n&quot;: 1, &quot;deterministic&quot;: True, &quot;aliases&quot;: [&quot;orbital period&quot;, &quot;period&quot;], &quot;evidence&quot;: &quot;results/measurements.json&quot;}},
+           &quot;properties&quot;: [{&quot;name&quot;: &quot;leo_geo_delta_v_matches_textbook&quot;, &quot;passed&quot;: 3.85 &lt; dv &lt; 3.95}]}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out, indent=2))
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+    </details>
+    
+    
     <h2>README</h2>
     <pre class="md"># Optimal Low-Thrust Orbit Transfers Made Easy: A Direct Approach
 

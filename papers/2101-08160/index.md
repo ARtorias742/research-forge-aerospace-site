@@ -35,8 +35,45 @@ The optimization of low-thrust, multi-revolution orbit transfer trajectories is 
 - Inputs: paper abstract and metadata; toy/synthetic inputs per template orbit_transfer
 - Outputs: measured properties / benchmark results; REPRODUCTION_REPORT.md
 
-## Prototype
+## Implementation
 
 - Status: **not_attempted** · Template: `orbit_transfer`
-- [Prototype page](/research-forge-aerospace-site/prototypes/2101-08160/index.md)
+- Files: `README.md`, `benchmark.py`, `demo.ipynb`, `requirements.txt`, `src/method.py`, `tests/test_method.py`
+- [Prototype & source code](/research-forge-aerospace-site/prototypes/2101-08160/index.md)
 - [REPRODUCTION_REPORT.md](/research-forge-aerospace-site/prototypes/2101-08160/index.md#reproduction-report)
+
+```python
+"""Hohmann transfer delta-v and two-body orbit propagation.
+Educational simulation only — NOT FLIGHT-CERTIFIED.
+"""
+from __future__ import annotations
+import math
+
+MU_EARTH = 398600.4418  # km^3/s^2
+R_EARTH = 6371.0  # km
+
+
+def circular_orbit_speed(r, mu=MU_EARTH):
+    return math.sqrt(mu / r)
+
+
+def orbital_period(a, mu=MU_EARTH):
+    return 2.0 * math.pi * math.sqrt(a**3 / mu)
+
+
+def hohmann_delta_v(r1, r2, mu=MU_EARTH):
+    """Total impulsive delta-v (km/s) for a coplanar Hohmann transfer r1 -> r2."""
+    if r1 <= 0 or r2 <= 0:
+        raise ValueError("orbits must have positive radius")
+    a_t = 0.5 * (r1 + r2)
+    v1 = math.sqrt(mu / r1)
+    v2 = math.sqrt(mu / r2)
+    v_peri = math.sqrt(mu * (2.0 / r1 - 1.0 / a_t))
+    v_apo = math.sqrt(mu * (2.0 / r2 - 1.0 / a_t))
+    return abs(v_peri - v1) + abs(v2 - v_apo)
+
+
+def hohmann_transfer_time(r1, r2, mu=MU_EARTH):
+    a_t = 0.5 * (r1 + r2)
+    return 0.5 * orbital_period(a_t, mu)
+```
