@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UAV &amp; Autonomy · Research Forge — Aerospace</title>
   <meta name="description" content="Aerospace research: aerodynamics and CFD, guidance/navigation/control, orbital mechanics, structures and composites, UAV autonomy, space systems, hypersonics, aeroacoustics, and machine learning for flight dynamics.">
-  <link rel="canonical" href="/">
+  <meta name="color-scheme" content="light dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap">
@@ -17,23 +17,52 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="w barin">
-    <a class="brand" href="/"><img class="mark" src="/assets/mark.svg" alt="" width="26" height="26"><span>Research Forge — Aerospace</span></a>
-    <nav class="nav" aria-label="Primary">
+<header class="mh">
+  <div class="w">
+    <a class="brand" href="/" aria-label="Research Forge — Aerospace home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+      <span>Research Forge — Aerospace</span>
+    </a>
+    <nav class="pn" aria-label="Site">
       <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
     </nav>
-    <div class="bar-actions">
-      <a class="pill" href="/llms.txt" title="Site index for AI agents">llms.txt</a>
-      <a class="pill" href="/api/v1/index.json" title="JSON API">API</a>
-    </div>
+    <button class="sbtn js-only" id="openSearch" type="button" aria-label="Search (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span>Search</span><kbd>/</kbd>
+    </button>
+    <button class="icon js-only" id="themeToggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/></svg>
+    </button>
+    <a class="btn pri subtop" href="/llms.txt">For AI</a>
+    <details class="mnu">
+      <summary class="icon" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <nav aria-label="Menu">
+        <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a><a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a>
+        <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a>
+      </nav>
+    </details>
   </div>
 </header>
+
+<dialog class="pal" id="searchDialog" aria-label="Search this site">
+  <div class="pal-box">
+    <div class="pal-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="searchInput" type="search" placeholder="Search papers, topics, prototypes…" autocomplete="off" aria-label="Search papers, topics and prototypes">
+      <button class="icon" id="closeSearch" type="button" aria-label="Close search">✕</button>
+    </div>
+    <div class="pal-results" id="searchResults"><p class="pal-hint">Type to search the library. Press <kbd>Esc</kbd> to close.</p></div>
+    <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</dialog>
+
 <main id="main">
 
-<section class="mast w tight">
-  <nav class="crumbs"><a href="/">Home</a> / <a href="/topics/">Topics</a> / UAV &amp; Autonomy</nav>
-  <div class="kicker">13 papers</div>
+<section class="mast tight w">
+  <nav class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/topics/">Topics</a><span aria-hidden="true">/</span><span>UAV &amp; Autonomy</span></nav>
+  <p class="kicker"><i></i>uav-autonomy<span>13 papers</span></p>
   <h1>UAV &amp; Autonomy</h1>
   <p class="dek">Unmanned aerial vehicles, planning, perception and multi-agent autonomy.</p>
 </section>
@@ -42,81 +71,133 @@
   <ol class="plist">
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">52</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2020-08-07</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2008-03215/">Autonomous Six-Degree-of-Freedom Spacecraft Docking Maneuvers via Reinforcement Learning</a></h3>
-      <p class="dek2">As such, this work will serve as a foundation for further investigation of learning-based control laws for spacecraft proximity operations in uncertain environments.</p>
+      <div class="pr-d"><span class="rank">52</span><span>2020-08-07</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2008-03215/">Autonomous Six-Degree-of-Freedom Spacecraft Docking Maneuvers via Reinforcement Learning</a></h3>
+        <p class="dek2">As such, this work will serve as a foundation for further investigation of learning-based control laws for spacecraft proximity operations in uncertain environments.</p>
+        <div class="pm"><span>Charles E. Oestreich, Richard Linares, Ravi Gondhalekar</span><a class="topic" href="/topics/guidance-navigation-control/">Guidance, Navigation &amp; Control</a></div>
+      </div>
+      <div class="pr-n"><span>0.065</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">11</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-28983/">Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction</a></h3>
-      <p class="dek2">We introduce Pelican-Sim 2.0, a unified world model simulator that predicts the visual consequences of specified actions or instructions across navigation, autonomous driving, robotic manipulation, and mobile manipulation.</p>
+      <div class="pr-d"><span class="rank">11</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-28983/">Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction</a></h3>
+        <p class="dek2">We introduce Pelican-Sim 2.0, a unified world model simulator that predicts the visual consequences of specified actions or instructions across navigation, autonomous driving, robotic manipulation, and mobile manipulati…</p>
+        <div class="pm"><span>Shilong Zou, Qinghua Xing, Guoze Sun, Shilin Zhang, Zeyuan Ding, Yi Zhang, Yuhang Huang, …</span><a class="topic" href="/topics/guidance-navigation-control/">Guidance, Navigation &amp; Control</a></div>
+      </div>
+      <div class="pr-n"><span>0.284</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">2</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29012/">TETHER: Causal Plug-and-Play Refinement for Frozen Surgical Stereo Estimators</a></h3>
-      <p class="dek2">We present TETHER, a 154,874-parameter causal plug-and-play refiner that uses only a frozen estimator&#39;s disparity and shared motion evidence to predict a per-pixel mixing weight that bounds the refined output between the current …</p>
+      <div class="pr-d"><span class="rank">2</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29012/">TETHER: Causal Plug-and-Play Refinement for Frozen Surgical Stereo Estimators</a></h3>
+        <p class="dek2">We present TETHER, a 154,874-parameter causal plug-and-play refiner that uses only a frozen estimator&#39;s disparity and shared motion evidence to predict a per-pixel mixing weight that bounds the refined output between th…</p>
+        <div class="pm"><span>Leonardo Pampaloni, Andreas Møgelmose</span><a class="topic" href="/topics/guidance-navigation-control/">Guidance, Navigation &amp; Control</a></div>
+      </div>
+      <div class="pr-n"><span>0.390</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">12</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29047/">Some Robots Downstairs: Do robots have a place in Sterile Processing?</a></h3>
-      <p class="dek2">Rather than advocating full automation, this work argues for selective and hierarchical task augmentation, complementing human expertise, and supports clinically viable deployment.</p>
+      <div class="pr-d"><span class="rank">12</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29047/">Some Robots Downstairs: Do robots have a place in Sterile Processing?</a></h3>
+        <p class="dek2">Rather than advocating full automation, this work argues for selective and hierarchical task augmentation, complementing human expertise, and supports clinically viable deployment.</p>
+        <div class="pm"><span>Raghavasimhan Sankaranarayanan, Mohammad Hadi Masoudi, Justin Fordeck, Paul Stuart, Nicho…</span><a class="topic" href="/topics/aerodynamics-cfd/">Aerodynamics &amp; CFD</a></div>
+      </div>
+      <div class="pr-n"><span>0.284</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">4</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29072/">PEAR-Go: Learning to Use Robots Efficiently</a></h3>
-      <p class="dek2">To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs.</p>
+      <div class="pr-d"><span class="rank">4</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29072/">PEAR-Go: Learning to Use Robots Efficiently</a></h3>
+        <p class="dek2">To address both limitations, we propose PEAR-Go, an efficient post-training method that improves RUA capabilities while substantially reducing training costs.</p>
+        <div class="pm"><span>Zigeng Chen, Zhenxiong Tan, Ruonan Yu, Xinchao Wang</span><a class="topic" href="/topics/ml-flight-dynamics/">ML for Flight Dynamics</a></div>
+      </div>
+      <div class="pr-n"><span>0.368</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">9</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29142/">EMCoP: Efficient Multi-Task Cooperative Perception</a></h3>
-      <p class="dek2">If either provides enough information to plan around it, sharing additional features from both may improve their separate predictions without improving the path.</p>
+      <div class="pr-d"><span class="rank">9</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29142/">EMCoP: Efficient Multi-Task Cooperative Perception</a></h3>
+        <p class="dek2">If either provides enough information to plan around it, sharing additional features from both may improve their separate predictions without improving the path.</p>
+        <div class="pm"><span>Advait Gupta, Hasin Us Sami, Basak Guler, Hang Qiu, Srikanth Krishnamurthy, Amit Roy-Chow…</span></div>
+      </div>
+      <div class="pr-n"><span>0.298</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">23</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29249/">Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving</a></h3>
-      <p class="dek2">In the AlpaSim simulator, R-CSD raises the average distance traveled per incident of Alpamayo 2 Edge, a strong base VLA policy, by 2.6$&#92;times$ and improves the success rate in stop sign scenarios by 6$&#92;times$ with less than 3% of…</p>
+      <div class="pr-d"><span class="rank">23</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29249/">Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving</a></h3>
+        <p class="dek2">In the AlpaSim simulator, R-CSD raises the average distance traveled per incident of Alpamayo 2 Edge, a strong base VLA policy, by 2.6$&#92;times$ and improves the success rate in stop sign scenarios by 6$&#92;times$ with less …</p>
+        <div class="pm"><span>Yuxiao Chen, Maximilian Igl, Peter Karkus, Alexander Naumann, Jef Packer, Bertrand Douill…</span><a class="topic" href="/topics/aerodynamics-cfd/">Aerodynamics &amp; CFD</a></div>
+      </div>
+      <div class="pr-n"><span>0.275</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">36</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29261/">Imitative Autonomous Play for Robotic World Model Data Collection</a></h3>
-      <p class="dek2">World models enable robots to predict the dynamics of their environment, opening up new avenues for policy improvement and evaluation.</p>
+      <div class="pr-d"><span class="rank">36</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29261/">Imitative Autonomous Play for Robotic World Model Data Collection</a></h3>
+        <p class="dek2">World models enable robots to predict the dynamics of their environment, opening up new avenues for policy improvement and evaluation.</p>
+        <div class="pm"><span>Albert J. Zhai, Huang Huang, Yide Shentu, Philipp Wu</span></div>
+      </div>
+      <div class="pr-n"><span>0.267</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">40</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29267/">MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models</a></h3>
-      <p class="dek2">We apply MA-BPTT to three tasks for teams of humanoid robots: in Formation, 2,000 agents spell text from local views; in Counterflow, two groups of 30 agents pass each other in opposite directions through one narrow opening, in f…</p>
+      <div class="pr-d"><span class="rank">40</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29267/">MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models</a></h3>
+        <p class="dek2">We apply MA-BPTT to three tasks for teams of humanoid robots: in Formation, 2,000 agents spell text from local views; in Counterflow, two groups of 30 agents pass each other in opposite directions through one narrow ope…</p>
+        <div class="pm"><span>Chuye Hong, Qiayuan Liao, Koushil Sreenath</span></div>
+      </div>
+      <div class="pr-n"><span>0.264</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">32</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29272/">DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training</a></h3>
-      <p class="dek2">DexLoop decouples robot execution from cloud-side learning, enabling asynchronous real-world interaction and policy improvement.</p>
+      <div class="pr-d"><span class="rank">32</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29272/">DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training</a></h3>
+        <p class="dek2">DexLoop decouples robot execution from cloud-side learning, enabling asynchronous real-world interaction and policy improvement.</p>
+        <div class="pm"><span>Long Yang, Xiaohang Shi, Xianchi Deng, Chao Wang, Siyu Zhang, Biao Wang, Zhiyu Duan, Ze Y…</span><a class="topic" href="/topics/aerodynamics-cfd/">Aerodynamics &amp; CFD</a></div>
+      </div>
+      <div class="pr-n"><span>0.269</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">14</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29330/">Flow Policy Optimization with Steerable Editing</a></h3>
-      <p class="dek2">We introduce Steerable Flow Editing (SFEdit), which accounts for this by deriving both the tilt and the edit from a single proximal policy-improvement objective.</p>
+      <div class="pr-d"><span class="rank">14</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29330/">Flow Policy Optimization with Steerable Editing</a></h3>
+        <p class="dek2">We introduce Steerable Flow Editing (SFEdit), which accounts for this by deriving both the tilt and the edit from a single proximal policy-improvement objective.</p>
+        <div class="pm"><span>Wenkai Guo, Ziwei Wang</span><a class="topic" href="/topics/aerodynamics-cfd/">Aerodynamics &amp; CFD</a></div>
+      </div>
+      <div class="pr-n"><span>0.279</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">18</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29367/">DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies</a></h3>
-      <p class="dek2">Comprehensive experiments demonstrate that fine-tuning on our curated safety-critical data substantially improves the safety of existing driving policies across both open-loop and closed-loop evaluation benchmarks, including a ne…</p>
+      <div class="pr-d"><span class="rank">18</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29367/">DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies</a></h3>
+        <p class="dek2">Comprehensive experiments demonstrate that fine-tuning on our curated safety-critical data substantially improves the safety of existing driving policies across both open-loop and closed-loop evaluation benchmarks, incl…</p>
+        <div class="pm"><span>Shuhong Zheng, Sushant Veer, Thomas Tian, Han Qi, Yulong Cao, Chaowei Xiao, Yan Wang, Igo…</span><a class="topic" href="/topics/guidance-navigation-control/">Guidance, Navigation &amp; Control</a></div>
+      </div>
+      <div class="pr-n"><span>0.277</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
     <li class="pr">
-      <div class="pr-d"><span class="rank">48</span><span class="dot">·</span><span class="src src-arxiv">arxiv</span><span class="dot">·</span><span>2026-12-17</span><span class="dot">·</span><span>0 citations</span></div>
-      <h3><a href="/papers/2612-29441/">MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning</a></h3>
-      <p class="dek2">Extending these models to multiple views can improve planning accuracy, but substantially increases computational cost, making repeated world-model inference prohibitively expensive.</p>
+      <div class="pr-d"><span class="rank">48</span><span>2026-12-17</span><span class="src src-arxiv">arxiv</span></div>
+      <div>
+        <h3><a href="/papers/2612-29441/">MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning</a></h3>
+        <p class="dek2">Extending these models to multiple views can improve planning accuracy, but substantially increases computational cost, making repeated world-model inference prohibitively expensive.</p>
+        <div class="pm"><span>Yiwei Lyu, Stefano Ambrogio, Ziyun Li, Anxhelo Diko, Honglak Lee, Todd C. Hollon, Chiao L…</span></div>
+      </div>
+      <div class="pr-n"><span>0.256</span><small>score</small><span class="cites">0 cites</span></div>
     </li>
     
   </ol>
@@ -124,20 +205,29 @@
 </section>
 
 </main>
+
 <footer class="foot">
-  <div class="w footin">
-    <div>
-      <strong>Research Forge — Aerospace</strong>
-      <p>Aerospace research: aerodynamics and CFD, guidance/navigation/control, orbital mechanics, structures and composites, UAV autonomy, space systems, hypersonics, aeroacoustics, and machine learning for flight dynamics.</p>
-      <p class="muted">Week 2026-W52 · 54 papers · 9 topics · 5 prototypes · 6 repos</p>
+  <div class="w">
+    <div class="foot-main">
+      <div>
+        <a class="brand" href="/">
+          <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7.5 21.5l5.4-5.8 4.2 3.7 6.9-8" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="11.4" r="2.4"/></svg>
+          <span>Research Forge — Aerospace</span>
+        </a>
+        <p>Aerospace research: aerodynamics and CFD, guidance/navigation/control, orbital mechanics, structures and composites, UAV autonomy, space systems, hypersonics, aeroacoustics, and machine learning for flight dynamics.</p>
+        <p class="muted">Week 2026-W52 · 54 papers · 9 topics · 5 prototypes · 6 repos</p>
+      </div>
+      <div class="foot-cols">
+        <div><h4>Browse</h4><a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Code Radar</a><a href="/prototypes/">Prototypes</a></div>
+        <div><h4>Library</h4><a href="/library/">Datasets &amp; tools</a><a href="/issues/">Weekly Letter</a><a href="/about/">About</a></div>
+        <div><h4>For machines</h4><a href="/llms.txt">llms.txt</a><a href="/llms-full.txt">llms-full.txt</a><a href="/api/v1/index.json">JSON API</a><a href="/feed.xml">RSS</a><a href="/sitemap.xml">Sitemap</a></div>
+      </div>
     </div>
-    <div class="footlinks">
-      <a href="/papers/">Papers</a><a href="/topics/">Topics</a><a href="/radar/">Radar</a>
-      <a href="/prototypes/">Prototypes</a><a href="/library/">Library</a><a href="/issues/">Weekly Letter</a>
-      <a href="/llms.txt">llms.txt</a><a href="/api/v1/index.json">API</a><a href="/feed.xml">RSS</a>
+    <div class="fineprint">
+      <span>Metadata and abstracts only; originals are linked and no PDFs are redistributed. Summaries are original pipeline wording. Every page has a Markdown twin: append <code>index.md</code> to any route.</span>
+      <span>Generated by research-forge · config-driven · deterministic mock LLM · $0</span>
     </div>
   </div>
-  <div class="w fineprint">Metadata and abstracts are stored with links to originals; no PDFs are redistributed. Summaries are original pipeline wording. Generated by research-forge.</div>
 </footer>
 <script src="/assets/site.js" defer></script>
 </body>
